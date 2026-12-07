@@ -5,6 +5,12 @@
 #   setup.sh --reuse DIR     link an existing toolchain dir that already has
 #                            VieNeu-TTS/.venv, qwen-env, demucs-env and/or asr-env (no download)
 #   setup.sh --check         only report what is installed and working
+#   setup.sh --only LIST     install only these parts, comma-separated (default: all of them):
+#                              vieneu  Vietnamese voices (VieNeu-TTS)
+#                              qwen    other languages (Qwen3-TTS CustomVoice, Apple Silicon, ~4.6 GB)
+#                              asr     speech-recognition check of finished audio
+#                              clone   vocal separation for cloning a voice from a recording with music
+#                            at least one of vieneu / qwen is needed; mixing runs in whichever is present.
 #
 # Layout (scripts/run.sh and vslib.py expect exactly this):
 #   $REAL_TALK_HOME/VieNeu-TTS/.venv   VieNeu-TTS (open source, ONNX on CPU) - render (Vietnamese), mix, prepare_reference
@@ -23,16 +29,22 @@ HOME_DIR="${REAL_TALK_HOME:-$HOME/.cache/agent-real-talk}"
 VIENEU_REPO="${VIENEU_REPO:-https://github.com/pnnbao97/VieNeu-TTS}"
 VIENEU_REF="${VIENEU_REF:-e5013a1cadc2c754e292edc89bc7da0abfb42c96}"   # full SHA known to work with these scripts; override to upgrade
 PYVER="${REAL_TALK_PYTHON:-3.12}"
-REUSE=""; CHECK_ONLY=0
+REUSE=""; CHECK_ONLY=0; ONLY="vieneu,qwen,asr,clone"
 
 while [ $# -gt 0 ]; do
   case "$1" in
     --reuse) REUSE="${2:?--reuse needs a directory}"; shift 2 ;;
     --check) CHECK_ONLY=1; shift ;;
-    -h|--help) sed -n '2,19p' "$0"; exit 0 ;;
+    --only) ONLY="${2:?--only needs a list, e.g. vieneu,asr}"; shift 2 ;;
+    -h|--help) sed -n '2,26p' "$0"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
 done
+
+for part in ${ONLY//,/ }; do
+  case "$part" in vieneu|qwen|asr|clone) ;; *) echo "unknown part in --only: $part (vieneu, qwen, asr, clone)" >&2; exit 2 ;; esac
+done
+want() { case ",$ONLY," in *",$1,"*) return 0 ;; *) return 1 ;; esac; }
 
 mkdir -p "$HOME_DIR"
 # Apple Silicon is detected from the hardware, not from `uname -m`: a shell, or a uv
@@ -65,6 +77,13 @@ SCRIPTS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 QWEN_MODEL="$(python3 -B -c "import sys; sys.path.insert(0, '$SCRIPTS'); import vslib; print(vslib.QWEN_MODEL)" 2>/dev/null \
   || sed -n 's/^QWEN_MODEL = "\([^"]*\)".*/\1/p' "$SCRIPTS/vslib.py")"
 [ "$want_arch" = arm64 ] && [ "$(uname -s)" = Darwin ] && QWEN_SUPPORTED=1 || QWEN_SUPPORTED=0
+if want qwen && [ "$QWEN_SUPPORTED" = 0 ]; then
+  echo "note: qwen needs macOS on Apple Silicon; skipped on this machine"
+  ONLY="$(echo ",$ONLY," | sed 's/,qwen,/,/; s/^,//; s/,$//')"
+fi
+if ! want vieneu && ! want qwen && [ "$CHECK_ONLY" = 0 ]; then
+  echo "nothing to render with: choose vieneu and/or qwen in --only" >&2; exit 2
+fi
 
 qwen_model_ok() {  # model files present in the Hugging Face cache (no network)
   py_ok "$QWEN_PY" "$QWEN_IMPORT
@@ -103,7 +122,11 @@ if [ -n "$REUSE" ]; then
   done
 fi
 
-if py_ok "$TTS_PY" "$TTS_IMPORT" && qwen_ok && py_ok "$DEM_PY" "$DEM_IMPORT" && py_ok "$ASR_PY" "$ASR_IMPORT"; then
+all_ok() {
+  { ! want vieneu || py_ok "$TTS_PY" "$TTS_IMPORT"; } && { ! want qwen || qwen_ok; } \
+    && { ! want clone || py_ok "$DEM_PY" "$DEM_IMPORT"; } && { ! want asr || py_ok "$ASR_PY" "$ASR_IMPORT"; }
+}
+if all_ok; then
   echo "agent-real-talk toolchain in $HOME_DIR:"; report; exit 0
 fi
 
@@ -122,7 +145,7 @@ fi
 "$UVPY" -c "import platform,sys; sys.exit(platform.machine()!='$want_arch')" \
   || { echo "uv python $UVPY is not $want_arch" >&2; exit 1; }
 
-if ! py_ok "$TTS_PY" "$TTS_IMPORT"; then
+if want vieneu && ! py_ok "$TTS_PY" "$TTS_IMPORT"; then
   echo "installing VieNeu-TTS ($VIENEU_REF)..."
   # shallow fetch of the pinned commit only, retried: the full history is not needed
   mkdir -p "$HOME_DIR/VieNeu-TTS"
@@ -140,20 +163,20 @@ if ! py_ok "$TTS_PY" "$TTS_IMPORT"; then
   py_ok "$TTS_PY" "$TTS_IMPORT" || { echo "VieNeu-TTS env failed its import check" >&2; exit 1; }
 fi
 
-if [ "$QWEN_SUPPORTED" = 1 ] && ! py_ok "$QWEN_PY" "$QWEN_IMPORT"; then
+if want qwen && ! py_ok "$QWEN_PY" "$QWEN_IMPORT"; then
   echo "installing mlx-audio ($MLX_AUDIO_SPEC)..."
   uv venv --python "$UVPY" "$HOME_DIR/qwen-env"
   uv pip install --python "$QWEN_PY" "$MLX_AUDIO_SPEC" soundfile scipy huggingface_hub
   py_ok "$QWEN_PY" "$QWEN_IMPORT" || { echo "qwen env failed its import check" >&2; exit 1; }
 fi
 
-if [ "$QWEN_SUPPORTED" = 1 ] && ! qwen_model_ok; then
+if want qwen && ! qwen_model_ok; then
   echo "downloading $QWEN_MODEL (~4.2 GB) into the Hugging Face cache..."
   "$QWEN_PY" -c "from huggingface_hub import snapshot_download; snapshot_download('$QWEN_MODEL')"
   qwen_model_ok || { echo "model $QWEN_MODEL is still incomplete" >&2; exit 1; }
 fi
 
-if ! py_ok "$DEM_PY" "$DEM_IMPORT"; then
+if want clone && ! py_ok "$DEM_PY" "$DEM_IMPORT"; then
   echo "installing demucs..."
   uv venv --python "$UVPY" "$HOME_DIR/demucs-env"
   # torchaudio 2.8 still saves wav through soundfile; newer releases need torchcodec
@@ -161,7 +184,7 @@ if ! py_ok "$DEM_PY" "$DEM_IMPORT"; then
   py_ok "$DEM_PY" "$DEM_IMPORT" || { echo "demucs env failed its import check" >&2; exit 1; }
 fi
 
-if ! py_ok "$ASR_PY" "$ASR_IMPORT"; then
+if want asr && ! py_ok "$ASR_PY" "$ASR_IMPORT"; then
   echo "installing faster-whisper..."
   uv venv --python "$UVPY" "$HOME_DIR/asr-env"
   uv pip install --python "$ASR_PY" faster-whisper "av<16"  # faster-whisper passes metadata_errors, which av 16+ removed

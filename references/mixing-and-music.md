@@ -5,7 +5,7 @@
 | Element | Target |
 | :--- | :--- |
 | Each voice line | levelled to the same speech RMS, so both voices match line to line |
-| Split-off prefix | -6 to -8 dB under its line (0 dB for alarm and calling prefixes); laugh -10 dB |
+| Split-off prefix | -2 dB under its line (0 dB for alarm and calling prefixes); laugh -10 dB |
 | Voice track | -16 LUFS before music |
 | Music alone (intro/outro) | -20 LUFS (`--bed-lufs`), short swell of 3-6 s |
 | Music under speech | about -27 LUFS (`--duck-speech -7`) |

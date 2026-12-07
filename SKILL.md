@@ -72,7 +72,7 @@ render wastes the whole render.
 
 ```bash
 scripts/setup.sh --check                    # what is installed
-scripts/setup.sh                            # install into ~/.cache/agent-real-talk (or $REAL_TALK_HOME)
+scripts/setup.sh [--only vieneu,qwen,asr,clone]  # install into ~/.cache/agent-real-talk (or $REAL_TALK_HOME)
 scripts/setup.sh --reuse /path/to/tools     # link an existing dir with VieNeu-TTS/.venv, qwen-env, demucs-env, asr-env
 ```
 
@@ -83,6 +83,11 @@ download to `~/.cache/huggingface` on first use. VieNeu: the first voice enrolme
 can take a minute; synthesis runs at about 0.2-0.3x real time on CPU (a 10-minute episode in
 2-3 minutes). Qwen: the model loads in 5-15 s and synthesis takes about 1.1-1.4 s per second of
 audio (a 10-minute episode in roughly 12-15 minutes), so render the 30-second sample first.
+When there is more than one render to run (several scripts, or a Vietnamese and a
+foreign-language part), ask the user whether to run them in parallel, recommending parallel
+because it is faster; the choice is theirs. If lines then come out stumbling or distorted
+(QA or the user's ear catches it), suggest one render at a time instead: how much a machine can
+take depends on the machine.
 
 ## Scripts
 
@@ -102,7 +107,7 @@ Each script has `--help` with examples.
 - **Natural conversation.** Emotion and hesitation words that belong to the speaker's own line
   ("à", "ừ", "ừm", "ờ", "à há", "khoan đã", "đúng rồi", "thế à", a soft `[cười]`; "Wait,",
   "Um...", "えっ、") are kept: they make it sound human. In Vietnamese a prefix that opens a line
-  is rendered as its own clip, a few dB softer (about -6 to -8 dB) with a short pause, except
+  is rendered as its own clip, barely softer (about -2 dB) with a short pause, except
   alarm and calling prefixes, which stay at full level. Other languages are read in one take
   and the model shapes the prefix from the instruction. Never add backchannel interjections
   from the listener on top of the other speaker's line; they sound staged. The parser rejects

@@ -152,7 +152,7 @@ def main():
         d = vslib.DELIVERY.get(ln["emotion"] or "", {})
         if ln["opener"]:
             a = clip(f"{n:04d}_opener.wav", f"{ln['opener']}|{d}", ln["spk"], n,
-                     lambda: _level(synth.short(ln["opener"], v), d.get("opener_db", -7)))
+                     lambda: _level(synth.short(ln["opener"], v), d.get("opener_db", -2)))
             parts.append(("opener", a))
         a = clip(f"{n:04d}_main.wav", f"{ln['text']}|{d}", ln["spk"], n,
                  lambda: _post(_level(trim(synth(ln["text"], v)), 0.0), d.get("tempo", 1.0), d.get("gain_db", 0)))

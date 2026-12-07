@@ -117,13 +117,13 @@ ACCESSORIES_MD = SKILL_DIR / "references" / "voice-accessories.vi.md"
 #   gap         pause after the prefix, seconds (min, max)
 #   tempo/gain  post-processing of the whole line (1.0 / 0 dB = untouched)
 DELIVERY = {
-    "surprise":   dict(row="Ngạc nhiên", tag="ngạc nhiên", opener_db=-6, gap=(0.06, 0.12), tempo=1.0, gain_db=0),
-    "agree":      dict(row="Đồng tình", tag="đồng tình", opener_db=-7, gap=(0.12, 0.22), tempo=1.0, gain_db=0),
-    "polite":     dict(row="Đồng tình (Lịch sự)", tag="lịch sự", opener_db=-7, gap=(0.12, 0.22), tempo=1.0, gain_db=0),
-    "hesitate":   dict(row="Do dự", tag="do dự", opener_db=-7, gap=(0.45, 0.70), tempo=1.0, gain_db=0),
-    "transition": dict(row="Chuyển ý", tag="chuyển ý", opener_db=-6, gap=(0.08, 0.15), tempo=1.0, gain_db=0),
-    "sad":        dict(row="Buồn", tag="buồn", opener_db=-8, gap=(0.30, 0.50), tempo=0.93, gain_db=-1.5),
-    "annoyed":    dict(row="Bực bội", tag="bực", opener_db=-6, gap=(0.10, 0.18), tempo=1.0, gain_db=0),
+    "surprise":   dict(row="Ngạc nhiên", tag="ngạc nhiên", opener_db=-2, gap=(0.06, 0.12), tempo=1.0, gain_db=0),
+    "agree":      dict(row="Đồng tình", tag="đồng tình", opener_db=-2, gap=(0.12, 0.22), tempo=1.0, gain_db=0),
+    "polite":     dict(row="Đồng tình (Lịch sự)", tag="lịch sự", opener_db=-2, gap=(0.12, 0.22), tempo=1.0, gain_db=0),
+    "hesitate":   dict(row="Do dự", tag="do dự", opener_db=-2, gap=(0.45, 0.70), tempo=1.0, gain_db=0),
+    "transition": dict(row="Chuyển ý", tag="chuyển ý", opener_db=-2, gap=(0.08, 0.15), tempo=1.0, gain_db=0),
+    "sad":        dict(row="Buồn", tag="buồn", opener_db=-2, gap=(0.30, 0.50), tempo=0.93, gain_db=-1.5),
+    "annoyed":    dict(row="Bực bội", tag="bực", opener_db=-2, gap=(0.10, 0.18), tempo=1.0, gain_db=0),
     "alarm":      dict(row="Đau đớn", tag="hoảng", opener_db=0, gap=(0.04, 0.09), tempo=1.0, gain_db=0),
     "call":       dict(row="Gọi đáp", tag="gọi", opener_db=0, gap=(0.10, 0.18), tempo=1.0, gain_db=0),
 }

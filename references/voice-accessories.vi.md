@@ -37,13 +37,13 @@ rest of the line follows after the pause below. Lines without a recognised prefi
 
 | Row | Line tag | Prefix level vs line | Pause after prefix | Line post-processing | Hint not achievable |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| Ngạc nhiên / Vỡ lẽ | `[ngạc nhiên]` | -6 dB | 60-120 ms (quick) | none | pitch rise: not controllable; write `!` or `?` and let the model inflect |
-| Đồng tình (Thân mật) | `[đồng tình]` | -7 dB | 120-220 ms | none | warmth comes from the voice itself |
-| Đồng tình (Lịch sự) | `[lịch sự]` | -7 dB | 120-220 ms | none | falling end: write a full stop, not `!` |
-| Do dự / Suy nghĩ | `[do dự]` | -7 dB | 450-700 ms (long) | none | vowel stretch 0.3-0.5 s: approximated by the `...` in the prefix text, which the model tends to draw out, plus the long pause; not guaranteed |
-| Chuyển ý / Đệm | `[chuyển ý]` | -6 dB | 80-150 ms | none | faster connector: not controllable |
-| Buồn / Tiếc nuối | `[buồn]` | -8 dB | 300-500 ms | slowed to 0.93x tempo (pitch kept) and 1.5 dB quieter | lower tone: not controllable. Light breath: no dedicated cue; VieNeu's experimental `[thở dài]` (sigh) is the nearest, write it into the line by hand when a sigh fits |
-| Bực bội / Mỉa mai | `[bực]` | -6 dB | 100-180 ms | none | stress / sarcastic drawl: not controllable; rely on wording and `!` |
+| Ngạc nhiên / Vỡ lẽ | `[ngạc nhiên]` | -2 dB | 60-120 ms (quick) | none | pitch rise: not controllable; write `!` or `?` and let the model inflect |
+| Đồng tình (Thân mật) | `[đồng tình]` | -2 dB | 120-220 ms | none | warmth comes from the voice itself |
+| Đồng tình (Lịch sự) | `[lịch sự]` | -2 dB | 120-220 ms | none | falling end: write a full stop, not `!` |
+| Do dự / Suy nghĩ | `[do dự]` | -2 dB | 450-700 ms (long) | none | vowel stretch 0.3-0.5 s: approximated by the `...` in the prefix text, which the model tends to draw out, plus the long pause; not guaranteed |
+| Chuyển ý / Đệm | `[chuyển ý]` | -2 dB | 80-150 ms | none | faster connector: not controllable |
+| Buồn / Tiếc nuối | `[buồn]` | -2 dB | 300-500 ms | slowed to 0.93x tempo (pitch kept) and 1.5 dB quieter | lower tone: not controllable. Light breath: no dedicated cue; VieNeu's experimental `[thở dài]` (sigh) is the nearest, write it into the line by hand when a sigh fits |
+| Bực bội / Mỉa mai | `[bực]` | -2 dB | 100-180 ms | none | stress / sarcastic drawl: not controllable; rely on wording and `!` |
 | Đau đớn / Hoảng hốt | `[hoảng]` | 0 dB, not softened | 40-90 ms | none | faster speech: not applied (speeding the whole line sounds artificial) |
 | Gọi đáp / Chú ý | `[gọi]` | 0 dB, not softened | 100-180 ms | none | rising call: comes from the word plus `!` or `?` |
 

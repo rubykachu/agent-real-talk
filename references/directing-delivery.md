@@ -9,9 +9,13 @@ what feeling, at what pace, with which pauses and pronunciations. It does not de
   labels, leading tags, `{instructions}`, `style` lines, section markers, punctuation that sets
   breath and pitch (`,` `...` `?` `!`), splitting a long line, and phonetic spelling from
   `pronunciation.md`.
-- **Accessory words are wording.** A prefix or particle from the dictionaries changes what is
-  said. Add or swap one only where the line clearly calls for it, and make each one visible when
-  showing the prepared script (for example, list them under it) so the user can accept or drop it.
+- **Accessory words are wording, and fewer is better.** A prefix or particle from the
+  dictionaries changes what is said. Add one only where a person in that moment would really
+  say it, at most one line in three or four across the piece, counting the ones already in the
+  script; an interjection in every turn sounds stuffed and staged. Most of the feeling should
+  come from tags or instructions and timing, not from extra words. Make each added word visible
+  when showing the prepared script (for example, list them under it) so the user can accept or
+  drop it.
 - **Plain text in, labelled lines out.** Prose for one voice becomes paragraphs with
   `--narrator`; a dialogue given as a transcript or with names becomes `LABEL: text` lines. When
   who speaks a line is unclear, ask rather than guess.
