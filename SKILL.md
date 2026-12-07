@@ -5,9 +5,10 @@ description: Produce voice audio - podcasts (solo or two hosts), storytelling, v
 
 # Voice Audio
 
-Turn a brief into finished audio: a script that sounds like people talking, rendered locally,
-level-matched, mixed with optional music, and checked by speech recognition. Output is audio
-plus a timing JSON; no video, images or captions.
+Turn a script the user provides into finished audio: directed for delivery (who speaks, feeling,
+pace, pauses, pronunciation), rendered locally, level-matched, mixed with optional music, and
+checked by speech recognition. The content of the script is the user's; this skill does not
+write or rewrite it. Output is audio plus a timing JSON; no video, images or captions.
 
 | Script language | Engine | Voices | Delivery comes from |
 | :--- | :--- | :--- | :--- |
@@ -26,30 +27,28 @@ env. Paths below are relative to this skill's folder.
 Do not run ahead: each gate costs the user a listen, and a wrong voice or tone found after a full
 render wastes the whole render.
 
-1. **Brief.** Ask, in one message, only what is missing: purpose and audience; format (solo
-   narration, two-host dialogue, storytelling, presentation voice-over); target length; source
-   material (files, links, notes); tone; confidentiality (may names, numbers, products appear?);
-   relationship between speakers and listener (decides polite vs casual wording, see step 3);
-   language (decides the engine); background music: propose what fits the use (a soft bed for a
-   podcast or a story, usually none for voice-over that a video or slides will carry, or for a
-   lesson where words must stay clear) and let the user decide, along with the track (theirs, or
-   a free source, `references/mixing-and-music.md`).
+1. **Brief.** Take the script and ask, in one message, only what is missing: purpose and
+   audience; format (solo narration, two-host dialogue, storytelling, presentation voice-over);
+   target length; tone; relationship between speakers and listener (decides polite vs casual
+   delivery and accessory words, see step 3); language (decides the engine); background music:
+   propose what fits the use (a soft bed for a podcast or a story, usually none for voice-over
+   that a video or slides will carry, or for a lesson where words must stay clear) and let the
+   user decide, along with the track (theirs, or a free source, `references/mixing-and-music.md`).
 2. **Voices.** Vietnamese: default to the bundled clones (`male-warm`, `female`); offer the
-   VieNeu presets or a new clone (`scripts/prepare_reference.py`) when the user wants another voice. Other languages: default to `ryan` and `vivian`,
-   and offer the other speakers when a character calls for it or a native accent matters
+   VieNeu presets or a new clone (`scripts/prepare_reference.py`) when the user wants another
+   voice. Other languages: default to `ryan` and `vivian`, and offer the other speakers when a character calls for it or a native accent matters
    (`references/voices.md` lists all of them with gender and native language).
-3. **Script.** Write it in the format of `references/script-format.md`. Follow
-   `references/writing-dialogue.md` for structure, turn length, duration budget (~230 Vietnamese
-   syllables per minute), fact-checking and anonymising. Choose line-opening prefixes and
-   line-ending particles from `references/voice-accessories.md` by the line's emotion and the
-   relationship (*Lịch sự* for elders and customers, *Thân mật* for peers): at most one prefix,
-   followed by `,` or `...`, and at most one suffix per line, on a minority of lines.
-   For another language, start the script with `language: <code>` and use that language's
-   dictionary and the shared rules in `references/voice-accessories-languages.md`: the
-   dictionary word goes in the text, the feeling goes in the line's `{instruction}`. Give each
-   speaker a `style` and direct the lines that carry feeling (`references/writing-dialogue.md`,
-   *Delivery instructions*). Apply `references/pronunciation.md` and keep a per-project
-   pronunciation table. Show the script, with its instructions, and wait for approval.
+3. **Prepare the script for reading.** Keep its words; put it in the format of
+   `references/script-format.md` and direct it following `references/directing-delivery.md`:
+   speaker labels, emotion and rhythm tags, pauses, length estimate. Accessory words come from
+   `references/voice-accessories.md` by the line's emotion and the relationship (*Lịch sự* for
+   elders and customers, *Thân mật* for peers): at most one prefix, followed by `,` or `...`,
+   and at most one suffix per line, on a minority of lines; any you add are shown to the user.
+   For another language, start the script with `language: <code>`, use that language's
+   dictionary and the shared rules in `references/voice-accessories-languages.md` (the word goes
+   in the text, the feeling in the line's `{instruction}`), and give each speaker a `style`.
+   Apply `references/pronunciation.md` and keep a per-project pronunciation table. Show the
+   prepared script and wait for approval.
 4. **30-second sample.** Render the first ~30 s and mix it (with the chosen music, if any):
    ```bash
    scripts/run.sh render script.md --voices "NAM=male-warm,NỮ=female" --out build --max-seconds 30
@@ -58,16 +57,16 @@ render wastes the whole render.
    ```
    Send `out/sample-30s.m4a` and wait for approval of voice, pace, music level.
 5. **Full render.** Same command without `--max-seconds`; clips already rendered are reused.
-   Fix single lines by editing the script and re-running (changed lines re-render), or force with
-   `--redo 4,9` when a line came out garbled; with Qwen, `--redo` also gives a new take of a
+   Fix single lines by changing their tags, instructions or phonetic spelling and re-running
+   (changed lines re-render), or force with `--redo 4,9` when a line came out garbled; with Qwen, `--redo` also gives a new take of a
    line whose delivery missed.
 6. **Mix.** `scripts/run.sh mix build --out out/<name> --music <file> [--music-start S] [--stems]`.
    Targets and music sourcing: `references/mixing-and-music.md`.
 7. **QA.** `scripts/run.sh asr_check out/<name>.wav --script script.md --labels NAM,NỮ --model medium`
    (language taken from the script; lines in a second language are checked one by one) and read
    `references/mixing-and-music.md` (QA section). Check the loudness line `mix.py` prints.
-8. **Deliver.** `out/<name>.m4a` and `.wav`, the script, the pronunciation table, music licence
-   notes (`assets/templates/music-notes.md`), and `out/<name>.timing.json` if a video will follow.
+8. **Deliver.** `out/<name>.m4a` and `.wav`, the prepared script, the pronunciation table, music
+   licence notes (`assets/templates/music-notes.md`), and `out/<name>.timing.json` if a video will follow.
 
 ## Setup
 
@@ -115,8 +114,9 @@ Each script has `--help` with examples.
   normal 250-450 ms, section change +0.6 s, and an occasional overlap of 100-300 ms only at a turn
   boundary (`[chồng]` / `[overlap]`, the next speaker starting a beat early). Use overlaps and
   quick replies sparingly, a few per episode.
-- **Facts.** Every number and claim in the script is checked against the source before rendering.
-  Confidential sources are anonymised: no product, company, repository, path or feature names.
+- **The words are the user's.** Delivery, rhythm and pronunciation are this skill's job; a
+  change to what is said (an added accessory word, a spoken form for a table) is shown to the
+  user, never made silently.
 - **Music.** Only user-provided tracks or tracks under a licence that allows this use, with title,
   author, URL and licence recorded. Never copyrighted commercial music.
 - **Captions** (in a later video step) use normal spelling, never the phonetic spelling written
