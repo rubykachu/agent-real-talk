@@ -12,7 +12,7 @@ NỮ: Bạn có hay thức khuya không?
 NAM: [chồng] Ừm, tuần nào cũng vài đêm.      <- starts 100-300 ms before NỮ finishes
 NỮ: [nhanh] Thế à? Vậy mình nói chuyện này.  <- answers after only 60-120 ms
 NAM: [cười] Được thôi.                        <- soft laugh split off before the line
-NAM: [buồn] Tiếc quá, đành vậy.               <- emotion tag: see voice-accessories.md
+NAM: [buồn] Tiếc quá, đành vậy.               <- emotion tag: see voice-accessories.vi.md
 [nghỉ 1.5]                                    <- explicit 1.5 s pause
 NỮ: Nghe hay quá đi [cười]. Tiếp nhé [hắng giọng].   <- inline cues go to the model as they are
 ```
@@ -73,11 +73,11 @@ COHOST: [nhanh] {laughing, can't quite believe it} You did not.
 | `[chồng]` or `[overlap]` | starts 100-300 ms before the previous turn ends (turn boundary only) |
 | `{...}` | delivery instruction (Qwen only, see above) |
 | `[cười]` | Vietnamese: soft laugh before the line, rendered separately about 10 dB under the line |
-| `[ngạc nhiên]` `[đồng tình]` `[lịch sự]` `[do dự]` `[chuyển ý]` `[buồn]` `[bực]` `[hoảng]` `[gọi]` | Vietnamese: emotion row of `voice-accessories.md`; overrides the row guessed from the prefix |
+| `[ngạc nhiên]` `[đồng tình]` `[lịch sự]` `[do dự]` `[chuyển ý]` `[buồn]` `[bực]` `[hoảng]` `[gọi]` | Vietnamese: emotion row of `voice-accessories.vi.md`; overrides the row guessed from the prefix |
 
 `[nghỉ 1.5]` and `[pause 1.5]` on a line of their own are the same explicit pause.
 
-On Vietnamese lines, a recognised prefix at the start of a line (from `voice-accessories.md`) followed by `,` `...` `…`
+On Vietnamese lines, a recognised prefix at the start of a line (from `voice-accessories.vi.md`) followed by `,` `...` `…`
 `!` or `?` is split off automatically. `render.py` prints warnings for two prefixes in a row, a
 prefix without punctuation, and prefixes on more than half the lines.
 

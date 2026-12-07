@@ -35,18 +35,20 @@ Never write emphasis or labels in capitals; write "mức cao", "quan trọng".
 - **English words read as words** (agent, token, deadline, email, review, plugin, Markdown...):
   write them normally; the model reads them well.
 - **Acronyms read as a word** (SaaS, SARIF, NASA, COVID): keep as is.
-- **Acronyms spelled letter by letter** (not a word): write the English letter sounds in
-  Vietnamese spelling, otherwise they get Vietnamese letter names:
+- **Acronyms spelled letter by letter** (not a word): write them the way Vietnamese speakers
+  say them, in Vietnamese spelling. Most take English letter sounds (API -> ây pi ai); some are
+  usually said with Vietnamese letter names (OTP -> ô tê pê), and some mix the two
+  (XSS -> ít ếch ếch). When unsure, ask the user how their audience says it:
 
 | Acronym | Write in the script |
 | :--- | :--- |
 | AI | ây ai |
 | API | ây pi ai |
-| OTP | âu ti pi |
+| OTP | ô tê pê |
 | CSV | xi ét vi |
 | CI | xi ai |
 | HTML | ét ti em eo |
-| XSS | ếch ét ét |
+| XSS | ít ếch ếch |
 | PDF | pi đi ép |
 | USB | diu ét bi |
 | CEO | xi i âu |

@@ -41,7 +41,7 @@ render wastes the whole render.
 3. **Prepare the script for reading.** Keep its words; put it in the format of
    `references/script-format.md` and direct it following `references/directing-delivery.md`:
    speaker labels, emotion and rhythm tags, pauses, length estimate. Accessory words come from
-   `references/voice-accessories.md` by the line's emotion and the relationship (*Lịch sự* for
+   `references/voice-accessories.vi.md` by the line's emotion and the relationship (*Lịch sự* for
    elders and customers, *Thân mật* for peers): at most one prefix, followed by `,` or `...`,
    and at most one suffix per line, on a minority of lines; any you add are shown to the user.
    For another language, start the script with `language: <code>`, use that language's

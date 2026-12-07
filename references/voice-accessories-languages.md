@@ -5,7 +5,7 @@ follows the same rules:
 
 | Language | Dictionary |
 | :--- | :--- |
-| Vietnamese | `voice-accessories.md` |
+| Vietnamese | `voice-accessories.vi.md` |
 | American English | `voice-accessories.en.md` |
 | German | `voice-accessories.de.md` |
 | Japanese | `voice-accessories.ja.md` |
@@ -18,7 +18,7 @@ rules with the interjections and particles a native speaker would use.
 ## Words in the text, feeling in the instruction
 
 Vietnamese is rendered by VieNeu, which takes its delivery from the words alone: there the
-prefix is split off and timed by emotion row (`voice-accessories.md`). Every other language is
+prefix is split off and timed by emotion row (`voice-accessories.vi.md`). Every other language is
 rendered by Qwen3-TTS, which reads the whole line in one take and follows a free-form delivery
 instruction (`{...}`, see `script-format.md`). For those scripts:
 

@@ -109,9 +109,9 @@ GAP_HINTS = {"[nhanh]": "quick", "[chồng]": "overlap", "[quick]": "quick", "[o
 HEADER = re.compile(r"^(language|style)(?:\s+([^\s:]{1,24}))?\s*:\s*(.*)$")
 PAUSE = re.compile(r"\[(?:nghỉ|pause)\s+([0-9]+(?:[.,][0-9]+)?)\s*s?\]")
 LISTENER_OVERLAY = re.compile(r"\[[^\]]+\s+chen:[^\]]*\]")
-ACCESSORIES_MD = SKILL_DIR / "references" / "voice-accessories.md"
+ACCESSORIES_MD = SKILL_DIR / "references" / "voice-accessories.vi.md"
 
-# How each emotion row of references/voice-accessories.md is rendered. The word lists live in
+# How each emotion row of references/voice-accessories.vi.md is rendered. The word lists live in
 # that file; this table only says what the engine can do with them:
 #   opener_db   level of a split-off prefix relative to its line (0 = not softened)
 #   gap         pause after the prefix, seconds (min, max)

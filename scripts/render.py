@@ -13,7 +13,7 @@ Placement (gaps, overlaps, section pauses) is decided at render time (vslib.plac
 assembles. A clip is re-synthesised only when its text or voice changed, or when
 its line number is listed in --redo; placement is recomputed every run.
 
-Line-opening prefixes and emotion tags follow references/voice-accessories.md: the prefix
+Line-opening prefixes and emotion tags follow references/voice-accessories.vi.md: the prefix
 is split off, levelled and followed by a pause per emotion row (vslib.DELIVERY), and a
 [buồn] line is slowed slightly. Lint warnings (two prefixes, missing comma, overuse) are
 printed before rendering.
@@ -114,7 +114,7 @@ def main():
                                     "or preset:<name>. Other languages: a Qwen speaker name (see references/voices.md)")
     ap.add_argument("--laugh-db", type=float, default=-10.0, help="level of a split-off opening laugh vs its line")
     ap.add_argument("--accessories", default=str(vslib.ACCESSORIES_MD),
-                    help="prefix dictionary (markdown table, same shape as references/voice-accessories.md)")
+                    help="prefix dictionary (markdown table, same shape as references/voice-accessories.vi.md)")
     args = ap.parse_args()
 
     voices = vslib.parse_voices(args.voices)

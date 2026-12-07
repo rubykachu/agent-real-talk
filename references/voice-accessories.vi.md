@@ -1,23 +1,19 @@
 # Voice Accessories Dictionary (Vietnamese)
 
-Bộ từ đệm, thán từ và tiểu từ tình thái giúp AI tạo ngữ khí tự nhiên khi chuyển văn bản thành giọng nói (TTS).
+Interjections, filler words and modal particles that give Vietnamese TTS lines a natural tone.
+Vietnamese has both: line-opening prefixes and sentence-final particles (*tiểu từ tình thái*).
 
 `scripts/vslib.py` reads the lookup table below (column 1 and the Prefix column) to recognise a
 line-opening prefix and its emotion row. Edit the table here, not in code; keep its shape
 (one row per emotion, words separated by ", ").
 
-## Quy tắc ghép từ (Injection Rules)
+Shared rules (position, punctuation, density, formality): see `voice-accessories-languages.md`.
+Formality here is the pair of *Đồng tình* rows: *Lịch sự* for elders and customers, *Thân mật*
+for friends and peers.
 
-1. **Vị trí:** Tối đa 1 `[Prefix]` đầu câu + Nội dung chính + tối đa 1 `[Suffix]` cuối câu.
-2. **Ngắt nghỉ:** Luôn đặt dấu phẩy `,` hoặc dấu ba chấm `...` ngay sau `[Prefix]` để engine TTS tạo nhịp thở.
-3. **Ngữ cảnh:** Dùng nhóm *Lịch sự* cho người lớn tuổi/khách hàng; dùng nhóm *Thân mật* cho bạn bè/ngang hàng.
+## Emotion Lookup
 
-Do not put an accessory on every line: one line in three or four is plenty. A prefix that does
-not match the line's feeling sounds worse than none.
-
-## Bảng tra cứu theo cảm xúc (Emotion Lookup)
-
-| Cảm xúc / Ngữ khí | Từ đệm đầu câu (`Prefix`) | Tiểu từ cuối câu (`Suffix`) | Gợi ý ngữ điệu (TTS Delivery) |
+| Cảm xúc / Ngữ khí | Prefix | Suffix | TTS Delivery |
 | :--- | :--- | :--- | :--- |
 | **Ngạc nhiên / Vỡ lẽ** | Ơ, Ô, Ồ, Ủa, Ối, Á, Ơ kìa, À, À há, Chà, Trời ơi, Khoan đã, Hóa ra là, Thảo nào | cơ à, vậy sao, thế cơ à, đấy à, thật á, đùa à, hả | Cao độ tăng nhẹ ở đầu, ngắt nghỉ nhanh sau từ đệm. |
 | **Đồng tình (Thân mật)** | Ừ, Ừm, Ờ, Ờ ha, Đúng rồi, Phải rồi, Chuẩn, Chí lý | nhé, nha, nghen, đấy, rồi, mà | Giọng ấm, nhịp vừa phải, dứt khoát. |

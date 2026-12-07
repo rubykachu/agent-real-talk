@@ -32,7 +32,7 @@ Read each line in context: what the speaker feels, why, how it changes inside th
 it answers the previous turn. Delivery follows from that, not from keywords.
 
 - **Vietnamese (VieNeu).** The model takes delivery from the words alone. A prefix at the start of
-  a line (`voice-accessories.md`) is split off and timed by its emotion row; an emotion tag
+  a line (`voice-accessories.vi.md`) is split off and timed by its emotion row; an emotion tag
   (`[buồn]`, `[do dự]`…) sets the row when the prefix alone would be read wrong or there is no
   prefix. `[cười]` adds a soft laugh before the line. Use tags where the mood turns, not on every
   line.
