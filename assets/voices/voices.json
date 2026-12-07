@@ -1,0 +1,30 @@
+{
+  "voices": [
+    {
+      "id": "male-warm",
+      "file": "male-warm.wav",
+      "gender": "male",
+      "pitch_median_hz": 154,
+      "pitch_range_hz": [
+        100,
+        241
+      ],
+      "duration_s": 7.74,
+      "sample_rate": 44100,
+      "description": "warm, deep, relaxed conversational male voice; suits a host who explains and tells stories"
+    },
+    {
+      "id": "female",
+      "file": "female.wav",
+      "gender": "female",
+      "pitch_median_hz": 218,
+      "pitch_range_hz": [
+        178,
+        283
+      ],
+      "duration_s": 8.74,
+      "sample_rate": 44100,
+      "description": "clear, natural female voice, lively delivery; suits a curious co-host who asks questions and pushes back"
+    }
+  ]
+}
