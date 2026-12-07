@@ -1,9 +1,9 @@
 ---
-name: voice-audio
-description: Produce voice audio - podcasts (solo or two hosts), storytelling, voice-over, narration, audio lessons - with local open-source TTS. Vietnamese via VieNeu-TTS (bundled cloned voices or presets); English, Chinese, Japanese, Korean, German, French, Spanish, Portuguese, Italian, Russian via Qwen3-TTS CustomVoice (preset speakers directed by free-form emotion instructions). Natural turn-taking, music bed, loudness-normalised m4a/wav, per-line timing JSON. Confirm-first: brief, script, 30 s sample, render, mix, QA. Use whenever the user wants spoken audio from text, e.g. "làm podcast", "podcast 2 người", "đọc kể chuyện", "tạo giọng đọc", "thu âm thuyết trình", "lồng tiếng", "làm podcast tiếng Anh", "đọc bài này thành audio", "clone giọng", "make an English podcast", "narrate this in Japanese", "German voice-over", "text to speech" - even without naming a tool. Voice only; for video or captions hand the timing JSON to a video skill.
+name: agent-real-talk
+description: Turn a script into audio that sounds like real people talking - podcasts (solo or two hosts), storytelling, voice-over, narration, audio lessons - with local open-source TTS. Vietnamese via VieNeu-TTS (bundled cloned voices or presets); English, Chinese, Japanese, Korean, German, French, Spanish, Portuguese, Italian, Russian via Qwen3-TTS CustomVoice (preset speakers directed by free-form emotion instructions). Natural turn-taking, music bed, loudness-normalised m4a/wav, per-line timing JSON. Confirm-first: brief, script, 30 s sample, render, mix, QA. Use whenever the user wants spoken audio from text, e.g. "làm podcast", "podcast 2 người", "đọc kể chuyện", "tạo giọng đọc", "thu âm thuyết trình", "lồng tiếng", "làm podcast tiếng Anh", "đọc bài này thành audio", "clone giọng", "make an English podcast", "narrate this in Japanese", "German voice-over", "text to speech" - even without naming a tool. Voice only; for video or captions hand the timing JSON to a video skill.
 ---
 
-# Voice Audio
+# Agent Real Talk
 
 Turn a script the user provides into finished audio: directed for delivery (who speaks, feeling,
 pace, pauses, pronunciation), rendered locally, level-matched, mixed with optional music, and
@@ -72,7 +72,7 @@ render wastes the whole render.
 
 ```bash
 scripts/setup.sh --check                    # what is installed
-scripts/setup.sh                            # install into ~/.cache/voice-audio (or $VOICE_AUDIO_HOME)
+scripts/setup.sh                            # install into ~/.cache/agent-real-talk (or $REAL_TALK_HOME)
 scripts/setup.sh --reuse /path/to/tools     # link an existing dir with VieNeu-TTS/.venv, qwen-env, demucs-env, asr-env
 ```
 

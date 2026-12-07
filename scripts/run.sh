@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Run one voice-audio script with the interpreter of the env it needs.
+# Run one agent-real-talk script with the interpreter of the env it needs.
 #   run.sh render|render_qwen|mix|prepare_reference|asr_check [args...]
 # `render` takes a script in any language: it renders Vietnamese with VieNeu and hands
 # other languages to render_qwen (Qwen env) itself.
-# Tool envs live in $VOICE_AUDIO_HOME (default ~/.cache/voice-audio); see setup.sh.
+# Tool envs live in $REAL_TALK_HOME (default ~/.cache/agent-real-talk); see setup.sh.
 set -euo pipefail
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-home="${VOICE_AUDIO_HOME:-$HOME/.cache/voice-audio}"
+home="${REAL_TALK_HOME:-$HOME/.cache/agent-real-talk}"
 name="${1:?usage: run.sh render|render_qwen|mix|prepare_reference|asr_check [args...]}"; shift
 case "$name" in
   render|mix|prepare_reference) py="$home/VieNeu-TTS/.venv/bin/python" ;;

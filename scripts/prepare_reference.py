@@ -123,7 +123,7 @@ def main():
         sf.write(out, clip, sr, subtype="PCM_16")
         print(f"wrote {out} ({args.length:.1f}s from {best[1] + (args.start or 0):.1f}s, median pitch {best[2]:.0f} Hz). "
               "Listen to it before use: one speaker, no music, no laughter or crosstalk.")
-        if os.environ.get("VOICE_AUDIO_KEEP_WORK"):
+        if os.environ.get("REAL_TALK_KEEP_WORK"):
             shutil.copytree(work, out.parent / (out.stem + "-work"), dirs_exist_ok=True)
 
 

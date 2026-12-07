@@ -1,4 +1,4 @@
-"""Shared helpers for the voice-audio scripts: tool paths, script parsing, engine routing,
+"""Shared helpers for the agent-real-talk scripts: tool paths, script parsing, engine routing,
 clip cache, turn placement, loudness.
 
 Kept dependency-light (stdlib + numpy) so every script can import it, whichever
@@ -23,7 +23,7 @@ SR = 48000  # rate of every clip and intermediate file; engines with another nat
 
 def tools_dir() -> Path:
     """Directory holding VieNeu-TTS/, qwen-env/, demucs-env/ and asr-env/ (see setup.sh)."""
-    return Path(os.environ.get("VOICE_AUDIO_HOME", Path.home() / ".cache" / "voice-audio")).expanduser()
+    return Path(os.environ.get("REAL_TALK_HOME", Path.home() / ".cache" / "agent-real-talk")).expanduser()
 
 
 def tool_python(env: str) -> Path:

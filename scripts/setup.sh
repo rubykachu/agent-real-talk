@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Install the local voice toolchain for voice-audio. Idempotent: finished parts are kept.
+# Install the local voice toolchain for agent-real-talk. Idempotent: finished parts are kept.
 #
-#   setup.sh                 install into $VOICE_AUDIO_HOME (default ~/.cache/voice-audio)
+#   setup.sh                 install into $REAL_TALK_HOME (default ~/.cache/agent-real-talk)
 #   setup.sh --reuse DIR     link an existing toolchain dir that already has
 #                            VieNeu-TTS/.venv, qwen-env, demucs-env and/or asr-env (no download)
 #   setup.sh --check         only report what is installed and working
 #
 # Layout (scripts/run.sh and vslib.py expect exactly this):
-#   $VOICE_AUDIO_HOME/VieNeu-TTS/.venv   VieNeu-TTS (open source, ONNX on CPU) - render (Vietnamese), mix, prepare_reference
-#   $VOICE_AUDIO_HOME/qwen-env           mlx-audio for Qwen3-TTS CustomVoice   - render_qwen (other languages)
-#   $VOICE_AUDIO_HOME/demucs-env         demucs vocal separation + yt-dlp       - prepare_reference
-#   $VOICE_AUDIO_HOME/asr-env            faster-whisper                         - asr_check
+#   $REAL_TALK_HOME/VieNeu-TTS/.venv   VieNeu-TTS (open source, ONNX on CPU) - render (Vietnamese), mix, prepare_reference
+#   $REAL_TALK_HOME/qwen-env           mlx-audio for Qwen3-TTS CustomVoice   - render_qwen (other languages)
+#   $REAL_TALK_HOME/demucs-env         demucs vocal separation + yt-dlp       - prepare_reference
+#   $REAL_TALK_HOME/asr-env            faster-whisper                         - asr_check
 #
 # On Apple Silicon every env must be a native arm64 Python: an x86 (Rosetta) Python
 # finds no matching onnxruntime or mlx wheel. uv-managed CPython is used for that reason.
@@ -19,10 +19,10 @@
 # tokenizer, HTDemucs, Whisper) download to ~/.cache/huggingface on first use, 1-2 GB.
 set -euo pipefail
 
-HOME_DIR="${VOICE_AUDIO_HOME:-$HOME/.cache/voice-audio}"
+HOME_DIR="${REAL_TALK_HOME:-$HOME/.cache/agent-real-talk}"
 VIENEU_REPO="${VIENEU_REPO:-https://github.com/pnnbao97/VieNeu-TTS}"
 VIENEU_REF="${VIENEU_REF:-e5013a1cadc2c754e292edc89bc7da0abfb42c96}"   # full SHA known to work with these scripts; override to upgrade
-PYVER="${VOICE_AUDIO_PYTHON:-3.12}"
+PYVER="${REAL_TALK_PYTHON:-3.12}"
 REUSE=""; CHECK_ONLY=0
 
 while [ $# -gt 0 ]; do
@@ -60,7 +60,7 @@ TTS_IMPORT="import vieneu, soundfile, scipy, librosa"
 QWEN_IMPORT="import mlx_audio.tts.utils, soundfile, scipy, huggingface_hub"
 DEM_IMPORT="import demucs, torch, soundfile"
 ASR_IMPORT="import faster_whisper"
-MLX_AUDIO_SPEC="${VOICE_AUDIO_MLX_AUDIO:-mlx-audio==0.6.9}"   # version known to work with render_qwen.py; override to upgrade
+MLX_AUDIO_SPEC="${REAL_TALK_MLX_AUDIO:-mlx-audio==0.6.9}"   # version known to work with render_qwen.py; override to upgrade
 SCRIPTS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 QWEN_MODEL="$(python3 -B -c "import sys; sys.path.insert(0, '$SCRIPTS'); import vslib; print(vslib.QWEN_MODEL)" 2>/dev/null \
   || sed -n 's/^QWEN_MODEL = "\([^"]*\)".*/\1/p' "$SCRIPTS/vslib.py")"
@@ -90,7 +90,7 @@ report() {
     && echo "  ok       yt-dlp" || echo "  missing  yt-dlp (only needed to fetch URLs)"
 }
 
-if [ "$CHECK_ONLY" = 1 ]; then echo "voice-audio toolchain in $HOME_DIR:"; report; exit 0; fi
+if [ "$CHECK_ONLY" = 1 ]; then echo "agent-real-talk toolchain in $HOME_DIR:"; report; exit 0; fi
 
 # --reuse: link components of an existing toolchain that pass the import check
 if [ -n "$REUSE" ]; then
@@ -104,7 +104,7 @@ if [ -n "$REUSE" ]; then
 fi
 
 if py_ok "$TTS_PY" "$TTS_IMPORT" && qwen_ok && py_ok "$DEM_PY" "$DEM_IMPORT" && py_ok "$ASR_PY" "$ASR_IMPORT"; then
-  echo "voice-audio toolchain in $HOME_DIR:"; report; exit 0
+  echo "agent-real-talk toolchain in $HOME_DIR:"; report; exit 0
 fi
 
 command -v uv >/dev/null || { echo "uv is required: https://docs.astral.sh/uv/ (brew install uv)" >&2; exit 1; }
@@ -168,4 +168,4 @@ if ! py_ok "$ASR_PY" "$ASR_IMPORT"; then
   py_ok "$ASR_PY" "$ASR_IMPORT" || { echo "asr env failed its import check" >&2; exit 1; }
 fi
 
-echo "voice-audio toolchain in $HOME_DIR:"; report
+echo "agent-real-talk toolchain in $HOME_DIR:"; report

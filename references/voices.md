@@ -27,7 +27,7 @@ The renderer checks names (case-insensitive) against the loaded model and lists 
 when a name is unknown, so another CustomVoice model (`--model`) with other speakers works
 without code changes. To list them:
 ```bash
-~/.cache/voice-audio/qwen-env/bin/python -c "from huggingface_hub import snapshot_download as d; \
+~/.cache/agent-real-talk/qwen-env/bin/python -c "from huggingface_hub import snapshot_download as d; \
 from mlx_audio.tts.utils import load_model as l; \
 print(l(d('Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice', local_files_only=True)).get_supported_speakers())"
 ```
@@ -47,7 +47,7 @@ Metadata in `assets/voices/voices.json`.
 
 List them with:
 ```bash
-~/.cache/voice-audio/VieNeu-TTS/.venv/bin/python -c "from vieneu import Vieneu; print(*Vieneu().list_preset_voices(), sep='\n')"
+~/.cache/agent-real-talk/VieNeu-TTS/.venv/bin/python -c "from vieneu import Vieneu; print(*Vieneu().list_preset_voices(), sep='\n')"
 ```
 Editors' picks at the time of writing include Thiện Minh (male, storytelling), Thiền Tâm Đức
 (male, storytelling), Hải Đăng (male, natural), Ngọc Huyền (female, natural), Mai Anh (female,
