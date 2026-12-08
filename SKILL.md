@@ -93,18 +93,9 @@ render wastes the whole render.
     habits, music and its level, and what the user turned down. Show the entry before writing;
     one file for all channels, edited in place, never overwritten.
 
-## Setup
+## Render time
 
-```bash
-scripts/setup.sh --check                    # what is installed
-scripts/setup.sh [--only vieneu,qwen,asr,clone]  # install into ~/.cache/agent-real-talk (or $REAL_TALK_HOME)
-scripts/setup.sh --reuse /path/to/tools     # link an existing dir with VieNeu-TTS/.venv, qwen-env, demucs-env, asr-env
-```
-
-Needs `uv`, `ffmpeg`, `git`. On Apple Silicon the envs must be native arm64 Pythons (an x86 /
-Rosetta Python has no matching onnxruntime or mlx wheel); `setup.sh` handles that. The Qwen
-env needs Apple Silicon and its model (about 4.2 GB) is downloaded by `setup.sh`; other models
-download to `~/.cache/huggingface` on first use. VieNeu: the first voice enrolment of a session
+VieNeu: the first voice enrolment of a session
 can take a minute; synthesis runs at about 0.2-0.3x real time on CPU (a 10-minute episode in
 2-3 minutes). Qwen: the model loads in several seconds to half a minute and synthesis takes roughly
 1.3-3 s per second of audio depending on the machine and its load (a 10-minute episode in
@@ -124,7 +115,7 @@ take depends on the machine.
 | `mix.py` | VieNeu | clips -> voice track, music bed with ducking and intro/outro, -16 LUFS / -1.5 dBTP wav + m4a, final timing JSON, optional per-speaker stems |
 | `asr_check.py` | ASR | faster-whisper transcript in the script's language, word diff against the script, per-line check of second-language lines, which prefixes were heard |
 | `prepare_reference.py` | VieNeu (+demucs) | file or URL -> optional vocal separation -> cleanest single-speaker 5-10 s window -> wav |
-| `setup.sh` / `run.sh` | - | install or link the toolchain / run a script with its env |
+| `run.sh` | - | runs a script with its env |
 
 Each script has `--help` with examples.
 
