@@ -11,14 +11,20 @@ spoken. Write it to these criteria, then have it reviewed against them before th
 2. **Meaning kept.** Do the tags or instructions make a character feel something else, change
    their personality, or change the relationship between them?
 3. **Direction kept.** Has the piece been pushed toward a different story or ending?
-4. **Natural.** Do the words and the tags fit the moment? Look for over-acting, forced feeling,
-   and instructions so detailed the voice turns stiff. More tags is not better.
+4. **Natural.** Do the words and the tags fit the moment? Look for over-acting and forced
+   feeling. More tags is not better. A detailed instruction is not a fault in itself: for Qwen,
+   breaths and other non-word sounds come out only when the instruction says what happens and
+   where (`voice-accessories-languages.md`), so keep those descriptions; flag one only when it
+   gives the moment the wrong feeling (a sigh written as tired where the original is fond).
 5. **Better audio.** Will the directed version help the voice carry the feeling and the rhythm
    of the conversation better than the original read as it is?
 
 ## Review report
 
-Written in the user's language. The percentages are qualitative estimates, not measurements.
+Written in the user's language. The percentages are qualitative estimates, not measurements,
+and none of them is a target or a limit: the director is free to interpret the feeling of a
+scene. What matters is that the content, the story and the characters stay the user's; a
+change in shading is a finding only when it works against them.
 
 | Criterion | Estimate |
 |---|---:|
