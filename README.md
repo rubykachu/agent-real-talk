@@ -102,6 +102,51 @@ Ask your agent in plain words and give it the script:
 The agent asks only what is missing, shows you the directed script, plays you a 30-second sample,
 then renders, mixes and checks the full piece. Script syntax: `references/script-format.md`.
 
+### Run it yourself
+
+Write a script file. One line per turn, `LABEL: text`; labels are names you choose.
+
+Other languages (Qwen): a `language:` line, an optional `style` line per speaker, and a delivery
+instruction in `{...}` at the start of each line.
+
+```text
+language: ja
+style ANNA: young woman, shy and flustered, close to the microphone
+ANNA: {sharp audible gasp, a quick inhale before speaking} えっ…ちょっと待って！
+ANNA: [quick] {flustered, voice rising} 急にそんなこと言われても、困るよ…！
+```
+
+Vietnamese (VieNeu): no `language:` line; emotion tags in square brackets such as `[buồn]`, `[cười]`.
+
+```text
+NỮ: Sáng nay bạn dậy lúc mấy giờ thế?
+NAM: [nhanh] Năm giờ. Tôi đang tập dậy sớm.
+```
+
+Timing tags work in both: `[quick]` / `[nhanh]` comes in right after the previous line, `[overlap]` / `[chồng]`
+talks over its end. Then render, mix and, optionally, check:
+
+```bash
+RT=~/.claude/skills/agent-real-talk/scripts/run.sh   # where you installed the skill; run from your own folder
+
+# 1. one clip per line plus a timing plan
+$RT render my-script.md --voices ANNA=ono_anna --out build
+#    Vietnamese: --voices NAM=male-warm,NỮ=female   or   --voices GIỌNG=preset:"Thiện Minh"
+#    --max-seconds 30 renders only the first 30 s, for a quick listen
+
+# 2. the finished file: out/episode.wav and .m4a at -16 LUFS (drop --music for voice only)
+$RT mix build --out out/episode --music my-music.mp3
+
+# 3. speech recognition compares the audio with the script and lists the lines to listen to
+$RT asr_check out/episode.wav --script my-script.md --labels ANNA
+
+# a line you don't like: change its {...} or tag, then re-render only that line and mix again
+$RT render my-script.md --voices ANNA=ono_anna --out build --redo 2
+```
+
+Every voice name is on the [samples page](https://rubykachu.github.io/agent-real-talk/samples/);
+each command explains its options with `--help`.
+
 ## Under the hood
 
 | Language | Engine | Voices |
