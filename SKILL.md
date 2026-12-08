@@ -53,8 +53,10 @@ render wastes the whole render.
    For another language, start the script with `language: <code>`, use that language's
    dictionary and the shared rules in `references/voice-accessories-languages.md` (the word goes
    in the text, the feeling in the line's `{instruction}`), and give each speaker a `style`.
-   Apply `references/pronunciation.md` and keep a per-project pronunciation table. Show the
-   prepared script and wait for approval.
+   Apply `references/pronunciation.md` and keep a per-project pronunciation table. Write to the
+   criteria in `references/script-review.md`, then have the directed script reviewed against the
+   original as that file describes (a separate subagent where possible) and apply what holds up.
+   Show the prepared script with the review and wait for approval.
 4. **30-second sample.** Render the first ~30 s and mix it (with the chosen music, if any):
    ```bash
    scripts/run.sh render script.md --voices "NAM=male-warm,NỮ=female" --out build --max-seconds 30
