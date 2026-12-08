@@ -1,0 +1,9 @@
+# The Japanese monologue in native words, same delivery instructions and breaths, so it can be rendered with a native voice.
+language: ko
+style SOOJI: young woman, shy and flustered, breathy airy voice, very close to the microphone so every breath is heard
+SOOJI: {sharp audible gasp, a quick inhale through the mouth before speaking, startled and breathless} 앗… 잠깐만!
+SOOJI: [quick] {flustered, embarrassed, words tumbling out fast, voice rising and cracking a little} 갑자기 그런 말 하면, 나 어떡해…!
+SOOJI: {out of breath, a long shaky exhale on "하아", then speaking through uneven breathing} 하아… 진짜, 심장 엄청 뛰잖아…
+SOOJI: {a long audible sigh before speaking, soft and tired} 정말…
+SOOJI: [quick] {shy, very quiet, pouting, almost mumbling} 너 진짜 반칙이야…
+SOOJI: {breathy whisper, intimate, very soft and slow, a small breath before "저기"} 저기… 조금만 더… 이대로 있으면 안 돼?

@@ -86,6 +86,10 @@ def main():
     intro = args.intro if args.intro is not None else (5.0 if has_music else 0.3)
     outro = args.outro if args.outro is not None else (6.0 if has_music else 0.8)
     out = Path(args.out); out.parent.mkdir(parents=True, exist_ok=True)
+    if out.suffix.lower() in (".wav", ".m4a"):  # --out out/episode.wav means out/episode
+        out = out.with_suffix("")
+    def named(ext: str) -> Path:  # out/a.b + ".wav" -> out/a.b.wav (with_suffix would drop ".b")
+        return out.parent / (out.name + ext)
     tmp = build / "mixwork"; tmp.mkdir(exist_ok=True)
 
     stems = build_voice(build, timing, 0.0)
@@ -117,11 +121,11 @@ def main():
     j = vslib.ffmpeg_loudness(raw)
     af = (f"loudnorm=I={args.lufs}:TP={args.tp}:LRA=11:measured_I={j['lufs']}:measured_TP={j['true_peak']}:"
           f"measured_LRA={j['lra']}:measured_thresh={j['thresh']}:offset={j['offset']}:linear=true")
-    wav = out.with_suffix(".wav")
+    wav = named(".wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af", af, "-ar", str(SR), "-c:a", "pcm_s16le", str(wav)],
                    check=True)
 
-    m4a = out.with_suffix(".m4a")
+    m4a = named(".m4a")
     enc_gain = 0.0
     for _ in range(3):  # AAC can lift true peak; lower the encode gain until it fits
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-af", f"volume={enc_gain}dB",
@@ -141,7 +145,7 @@ def main():
                   sections=[dict(s, start=shift(s["start"])) for s in timing["sections"]], lines=lines,
                   loudness=dict(wav=lw, m4a=mm, m4a_encode_gain_db=round(enc_gain, 2), clipped_samples=clipped),
                   music=args.music and Path(args.music).name)
-    out.with_suffix(".timing.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
+    named(".timing.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
 
     if args.stems:
         gfinal = db(args.lufs - j["lufs"])  # the linear loudnorm gain, so stems line up with the mix

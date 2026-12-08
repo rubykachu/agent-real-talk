@@ -57,7 +57,8 @@ instruction (`{...}`, see `script-format.md`). For those scripts:
    plain), Korean (`-요` vs plain) and German (`Sie` vs `du`); Vietnamese uses its Lịch sự /
    Thân mật rows. For Qwen voices the register can also go in the speaker's `style` line
    (`polite, attentive to a customer`), so the delivery matches the wording.
-4. **Density.** One line in three or four carries an accessory. A word that does not match the
+4. **Density.** At most one line in three or four carries an accessory, counting those already
+   in the script. A word that does not match the
    line's feeling, the speaker's gender or age, or the relationship sounds worse than none.
 5. **Spoken text only.** Romanisation, translations and notes stay in the dictionary; the
    script line holds only what the voice should say.

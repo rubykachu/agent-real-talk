@@ -57,7 +57,7 @@ Background music in these samples: "Lofi Background" by BLESKSOUND
 ### More
 
 **[Open the samples page](https://rubykachu.github.io/agent-real-talk/samples/)** for the same exchange in German, Korean, Chinese, French, Spanish, Portuguese, Italian
-and Russian, an emotional Japanese monologue with breaths (the prompt it was made from included), and for every voice (9 Qwen speakers, 27 Vietnamese voices) reading
+and Russian, an emotional monologue with breaths in Japanese, Chinese and Korean (the prompt it was made from included), and for every voice (9 Qwen speakers, 27 Vietnamese voices) reading
 a nine-emotion passage.
 
 ## Install

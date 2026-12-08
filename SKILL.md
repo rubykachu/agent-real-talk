@@ -1,6 +1,6 @@
 ---
 name: agent-real-talk
-description: Turn a script into audio that sounds like real people talking - podcasts (solo or two hosts), storytelling, voice-over, narration, audio lessons - with local open-source TTS. Vietnamese via VieNeu-TTS (bundled cloned voices or presets); English, Chinese, Japanese, Korean, German, French, Spanish, Portuguese, Italian, Russian via Qwen3-TTS CustomVoice (preset speakers directed by free-form emotion instructions). Natural turn-taking, music bed, loudness-normalised m4a/wav, per-line timing JSON. Confirm-first: brief, script, 30 s sample, render, mix, QA. Use whenever the user wants spoken audio from text, e.g. "làm podcast", "podcast 2 người", "đọc kể chuyện", "tạo giọng đọc", "thu âm thuyết trình", "lồng tiếng", "làm podcast tiếng Anh", "đọc bài này thành audio", "clone giọng", "make an English podcast", "narrate this in Japanese", "German voice-over", "text to speech" - even without naming a tool. Voice only; for video or captions hand the timing JSON to a video skill.
+description: Turn a script into audio that sounds like real people talking - podcasts (solo or two hosts), storytelling, voice-over, narration, audio lessons - with local open-source TTS. Vietnamese via VieNeu-TTS (bundled cloned voices or presets); English, Chinese, Japanese, Korean, German, French, Spanish, Portuguese, Italian, Russian via Qwen3-TTS CustomVoice (preset speakers directed by free-form emotion instructions). Natural turn-taking, music bed, loudness-normalised m4a/wav, per-line timing JSON. Confirm-first: brief, script, 30 s sample, render, mix, QA. Use whenever the user wants spoken audio from a text or script in one of these languages (a podcast, a story read aloud, a voice-over, narration, a cloned voice), even without naming a tool - e.g. "làm podcast 2 người", "đọc bài này thành audio", "narrate this in Japanese". Voice only; for video or captions hand the timing JSON to a video skill.
 ---
 
 # Agent Real Talk
@@ -81,8 +81,9 @@ Rosetta Python has no matching onnxruntime or mlx wheel); `setup.sh` handles tha
 env needs Apple Silicon and its model (about 4.2 GB) is downloaded by `setup.sh`; other models
 download to `~/.cache/huggingface` on first use. VieNeu: the first voice enrolment of a session
 can take a minute; synthesis runs at about 0.2-0.3x real time on CPU (a 10-minute episode in
-2-3 minutes). Qwen: the model loads in 5-15 s and synthesis takes about 1.1-1.4 s per second of
-audio (a 10-minute episode in roughly 12-15 minutes), so render the 30-second sample first.
+2-3 minutes). Qwen: the model loads in several seconds to half a minute and synthesis takes roughly
+1.3-3 s per second of audio depending on the machine and its load (a 10-minute episode in
+roughly 15-30 minutes), so render the 30-second sample first.
 When there is more than one render to run (several scripts, or a Vietnamese and a
 foreign-language part), ask the user whether to run them in parallel, recommending parallel
 because it is faster; the choice is theirs. If lines then come out stumbling or distorted

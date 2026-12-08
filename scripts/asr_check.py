@@ -37,6 +37,10 @@ SMALL_NUMBERS = dict(enumerate("không một hai ba bốn năm sáu bảy tám c
 
 CHAR_LANGS = {"ja", "zh"}  # written without spaces: compare characters
 
+# Whisper often writes Chinese in traditional characters (会 -> 會), which would count as
+# misses against a simplified script; a simplified-Chinese prompt steers it to simplified
+PROMPTS = {"zh": "以下是普通话的句子。"}
+
 
 def words(s: str, lang: str = "vi") -> list[str]:
     s = vslib.nfc(s).lower()
@@ -133,7 +137,7 @@ def main():
     for ln in other:
         if ln["n"] in when:
             i, j = span(ln["n"]); main_audio[i:j] = 0
-    segs, _ = model.transcribe(main_audio, language=lang, beam_size=5)
+    segs, _ = model.transcribe(main_audio, language=lang, beam_size=5, initial_prompt=PROMPTS.get(lang))
     segs = [(s.start, s.end, s.text.strip()) for s in segs]
     for a, b, txt in segs:
         print(f"[{a:6.1f}-{b:6.1f}] {txt}")
@@ -158,7 +162,7 @@ def main():
             print(f"  line {ln['n']:3d} ({ln['lang']}): no timing JSON with its time, not checked")
             continue
         i, j = span(ln["n"])
-        s2, _ = model.transcribe(audio[i:j], language=ln["lang"], beam_size=5)
+        s2, _ = model.transcribe(audio[i:j], language=ln["lang"], beam_size=5, initial_prompt=PROMPTS.get(ln["lang"]))
         heard = " ".join(x.text.strip() for x in s2)
         r, h = words(ln["display"], ln["lang"]), words(heard, ln["lang"])
         ratio = difflib.SequenceMatcher(a=r, b=h, autojunk=False).ratio()

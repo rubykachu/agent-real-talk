@@ -1,0 +1,9 @@
+# The Japanese monologue in native words, same delivery instructions and breaths, so it can be rendered with a native voice.
+language: zh
+style LIN: young woman, shy and flustered, breathy airy voice, very close to the microphone so every breath is heard
+LIN: {sharp audible gasp, a quick inhale through the mouth before speaking, startled and breathless} 诶……等一下！
+LIN: [quick] {flustered, embarrassed, words tumbling out fast, voice rising and cracking a little} 你突然这么说，我、我该怎么办嘛……！
+LIN: {out of breath, a long shaky exhale on "啊", then speaking through uneven breathing} 啊……讨厌，心都快跳出来了……
+LIN: {a long audible sigh before speaking, soft and tired} 真是的……
+LIN: [quick] {shy, very quiet, pouting, almost mumbling} 你太狡猾了……
+LIN: {breathy whisper, intimate, very soft and slow, a small breath before "那个"} 那个……能不能再这样待一会儿？

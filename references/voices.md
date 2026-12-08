@@ -49,7 +49,7 @@ List them with:
 ```bash
 ~/.cache/agent-real-talk/VieNeu-TTS/.venv/bin/python -c "from vieneu import Vieneu; print(*Vieneu().list_preset_voices(), sep='\n')"
 ```
-Editors' picks at the time of writing include Thiện Minh (male, storytelling), Thiền Tâm Đức
+Picks worth trying first, if the list above still has them: Thiện Minh (male, storytelling), Thiền Tâm Đức
 (male, storytelling), Hải Đăng (male, natural), Ngọc Huyền (female, natural), Mai Anh (female,
 news), Trúc Ly (female, natural), plus southern and central voices (Thùy Dung, Quang Sơn, Ngọc
 Trân). Use as `--voices "NAM=preset:Thiện Minh,NỮ=preset:Ngọc Huyền"`. Preset synthesis is as fast
