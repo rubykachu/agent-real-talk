@@ -23,6 +23,7 @@ Examples:
   run.sh render script.md --voices NAM=male-warm,NỮ=female --out build --max-seconds 30
   run.sh render story.md --voices GIỌNG=preset:Thiện\\ Minh --narrator GIỌNG --out build
   run.sh render script.md --voices NAM=male-warm,NỮ=female --out build --redo 4,9
+  run.sh render script.md --voices NAM=male-warm,NỮ=female --out build --redo 4 --takes 3   # then --pick 4=2
   run.sh render episode-en.md --voices HOST=ryan,COHOST=vivian --out build   # "language: en" -> Qwen
 """
 from __future__ import annotations
@@ -127,7 +128,7 @@ def main():
     lint(lines)
 
     out = Path(args.out)
-    cache = vslib.ClipCache(out, args.redo)
+    cache = vslib.ClipCache(out, args.redo, args.takes, args.pick)
 
     from vieneu import Vieneu
     tts = Vieneu()

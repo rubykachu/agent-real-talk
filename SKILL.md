@@ -34,7 +34,11 @@ render wastes the whole render.
    propose what fits the use (a soft bed for a podcast or a story, usually none for voice-over
    that a video or slides will carry, or for a lesson where words must stay clear) and let the
    user decide, along with the track (theirs, or a free source, `references/mixing-and-music.md`).
-2. **Voices.** Vietnamese: default to the bundled clones (`male-warm`, `female`); offer the
+   If `~/.config/agent-real-talk/taste.md` exists, read it and ask whether the piece is for one
+   of the channels saved there.
+2. **Voices.** For a channel saved in the taste file, propose its voices, `style` lines and
+   delivery as the starting point and say they come from there; the user can change them.
+   Otherwise: Vietnamese: default to the bundled clones (`male-warm`, `female`); offer the
    VieNeu presets or a new clone (`scripts/prepare_reference.py`) when the user wants another
    voice. Other languages: default to `ryan` and `vivian`, and offer the other speakers when a character calls for it or a native accent matters
    (`references/voices.md` lists all of them with gender and native language).
@@ -55,18 +59,39 @@ render wastes the whole render.
    scripts/run.sh render episode-en.md --voices "HOST=ryan,COHOST=vivian" --out build --max-seconds 30
    scripts/run.sh mix build --out out/sample-30s --music music/track.mp3
    ```
-   Send `out/sample-30s.m4a` and wait for approval of voice, pace, music level.
+   Send `out/sample-30s.m4a` and wait for approval of voice, pace, music level. With Qwen,
+   breaths and other small sounds differ from voice to voice, so with the sample offer to
+   render the same excerpt with two or three other fitting voices (native speakers of the
+   language first, then the character's gender and age) and let the user choose by ear. Render
+   each into its own `--out` folder, asking about parallel runs as below.
 5. **Full render.** Same command without `--max-seconds`; clips already rendered are reused.
-   Fix single lines by changing their tags, instructions or phonetic spelling and re-running
-   (changed lines re-render), or force with `--redo 4,9` when a line came out garbled; with Qwen, `--redo` also gives a new take of a
-   line whose delivery missed.
+   Clips already made are kept, so a fix touches only its own lines (step 8).
 6. **Mix.** `scripts/run.sh mix build --out out/<name> --music <file> [--music-start S] [--stems]`.
    Targets and music sourcing: `references/mixing-and-music.md`.
 7. **QA.** `scripts/run.sh asr_check out/<name>.wav --script script.md --labels NAM,NỮ --model medium`
    (language taken from the script; lines in a second language are checked one by one) and read
    `references/mixing-and-music.md` (QA section). Check the loudness line `mix.py` prints.
-8. **Deliver.** `out/<name>.m4a` and `.wav`, the prepared script, the pronunciation table, music
+8. **Fix single lines.** After the user listens, ask which lines to change. For each, change only
+   that line's tags, instruction or phonetic spelling, show the change, and re-render: changed
+   lines re-render, every other clip is reused. When the delivery missed rather than the words
+   (a breath that did not come out, a flat line), make a few takes and let the user pick:
+   ```bash
+   scripts/run.sh render script.md --voices ANNA=ono_anna --out build --redo 3 --takes 3
+   # play build/clips/0003_main.take1.wav ... take3.wav; take 1 is in use (a Vietnamese line
+   # that opens with an accessory word also has 0003_opener.takeN.wav: take N picks both)
+   scripts/run.sh render script.md --voices ANNA=ono_anna --out build --pick 3=2
+   ```
+   `--redo 4,9` alone forces a new take of a garbled line. Then mix again (step 6); repeat
+   until the user is happy.
+9. **Deliver.** `out/<name>.m4a` and `.wav`, the prepared script, the pronunciation table, music
    licence notes (`assets/templates/music-notes.md`), and `out/<name>.timing.json` if a video will follow.
+10. **Save the taste.** Once the user has approved the finished piece, ask whether they want this
+    style kept for next time and for which channel or series (audio channels usually keep one
+    tone). If yes, add or update that channel's entry in `~/.config/agent-real-talk/taste.md`
+    (layout in `assets/templates/taste.md`; create the folder if needed): voices per language,
+    `style` lines, two or three instructions that worked (breaths especially), pace and timing
+    habits, music and its level, and what the user turned down. Show the entry before writing;
+    one file for all channels, edited in place, never overwritten.
 
 ## Setup
 

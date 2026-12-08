@@ -140,8 +140,10 @@ $RT mix build --out out/episode --music my-music.mp3
 # 3. speech recognition compares the audio with the script and lists the lines to listen to
 $RT asr_check out/episode.wav --script my-script.md --labels ANNA
 
-# a line you don't like: change its {...} or tag, then re-render only that line and mix again
-$RT render my-script.md --voices ANNA=ono_anna --out build --redo 2
+# a line you don't like: change its {...} or tag and render again; only that line is re-made, then mix again
+# or make 3 takes of line 2, listen to build/clips/0002_main.take1.wav ... take3.wav, and keep one
+$RT render my-script.md --voices ANNA=ono_anna --out build --redo 2 --takes 3
+$RT render my-script.md --voices ANNA=ono_anna --out build --pick 2=3
 ```
 
 Every voice name is on the [samples page](https://rubykachu.github.io/agent-real-talk/samples/);

@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import shutil
 import os
 import re
 import subprocess
@@ -325,6 +326,10 @@ def render_args(doc: str, voices_help: str) -> argparse.ArgumentParser:
     ap.add_argument("--seed", type=int, default=7, help="seed for gap variation")
     ap.add_argument("--max-seconds", type=float, help="stop after roughly this much audio (approval excerpt)")
     ap.add_argument("--redo", default="", help="comma-separated line numbers to re-synthesise")
+    ap.add_argument("--takes", type=int, default=1,
+                    help="with --redo: make this many takes of each redone line to listen to; the first is used until --pick")
+    ap.add_argument("--pick", default="",
+                    help="use a take made with --takes, e.g. 4=2,9=3 (line=take); nothing is synthesised for those lines")
     return ap
 
 
@@ -353,20 +358,53 @@ def level(a, db: float):
 
 
 class ClipCache:
-    """clips/ plus manifest.json: a clip is re-made only when its key changed or its line is in --redo."""
+    """clips/ plus manifest.json: a clip is re-made only when its key changed or its line is in --redo.
 
-    def __init__(self, out: Path, redo: str):
+    With --takes K, each redone clip is made K times as <clip>.take1.wav ... takeK.wav and take 1
+    is used; --pick N=k later copies take k of line N into place without synthesising."""
+
+    def __init__(self, out: Path, redo: str, takes: int = 1, pick: str = ""):
         import soundfile as sf
         self.sf = sf
         self.clips = out / "clips"; self.clips.mkdir(parents=True, exist_ok=True)
         self.path = out / "manifest.json"
         self.manifest = json.loads(self.path.read_text()) if self.path.exists() else {}
         self.redo = {int(x) for x in redo.split(",") if x.strip()}
+        self.takes = max(1, takes)
+        if self.takes > 1 and not self.redo:
+            raise SystemExit("--takes needs --redo with the lines to make takes of, e.g. --redo 4 --takes 3")
+        self.pick = {}
+        for x in pick.split(","):
+            if x.strip():
+                n, _, k = x.partition("=")
+                if not (n.strip().isdigit() and k.strip().isdigit()):
+                    raise SystemExit(f"--pick expects line=take, e.g. 4=2; got '{x}'")
+                self.pick[int(n)] = int(k)
+        self.made_takes: list[Path] = []
 
     def get(self, name: str, key_src: str, n: int, make):
         key = hashlib.sha1(key_src.encode()).hexdigest()[:16]
         f = self.clips / name
+        if n in self.pick:
+            take = f.with_name(f"{f.stem}.take{self.pick[n]}.wav")
+            if not take.exists():
+                raise SystemExit(f"line {n}: no take {self.pick[n]} ({take.name}); make takes with --redo {n} --takes K")
+            if self.manifest.get(take.name) != key:
+                raise SystemExit(f"line {n}: take {self.pick[n]} was made from different text or instructions; "
+                                 f"make new takes with --redo {n} --takes K")
+            shutil.copyfile(take, f)
+            self.manifest[name] = key
+            return self.sf.read(f, dtype="float32")[0]
         if f.exists() and self.manifest.get(name) == key and n not in self.redo:
+            return self.sf.read(f, dtype="float32")[0]
+        if n in self.redo and self.takes > 1:
+            for k in range(1, self.takes + 1):
+                take = f.with_name(f"{f.stem}.take{k}.wav")
+                self.sf.write(take, make(), SR, subtype="FLOAT")
+                self.manifest[take.name] = key
+                self.made_takes.append(take)
+            shutil.copyfile(f.with_name(f"{f.stem}.take1.wav"), f)
+            self.manifest[name] = key
             return self.sf.read(f, dtype="float32")[0]
         a = make()
         self.sf.write(f, a, SR, subtype="FLOAT")
@@ -375,6 +413,10 @@ class ClipCache:
 
     def save(self) -> None:
         self.path.write_text(json.dumps(self.manifest, indent=1))
+        if self.made_takes:
+            print("takes to listen to (take 1 is in use; choose another with --pick LINE=TAKE):")
+            for t in self.made_takes:
+                print(f"  {t}")
 
 
 def write_timing(out: Path, items: list[dict], done: set[int], seed: int, script: str,

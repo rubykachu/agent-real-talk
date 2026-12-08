@@ -20,6 +20,7 @@ Examples:
   run.sh render episode.md --voices HOST=ryan,COHOST=vivian --out build --max-seconds 30
   run.sh render story.md --voices N=ono_anna --narrator N --language ja --out build
   run.sh render episode.md --voices HOST=ryan,COHOST=vivian --out build --redo 4,9
+  run.sh render episode.md --voices HOST=ryan,COHOST=vivian --out build --redo 4 --takes 3   # then --pick 4=2
 """
 from __future__ import annotations
 
@@ -122,7 +123,7 @@ def main():
                              f"Supported: {', '.join(sorted(languages - {'auto'}))}")
 
     out = Path(args.out)
-    cache = vslib.ClipCache(out, args.redo)
+    cache = vslib.ClipCache(out, args.redo, args.takes, args.pick)
     synth = Synth(model)
     rendered_s = 0.0
     done = []
