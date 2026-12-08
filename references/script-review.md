@@ -39,13 +39,14 @@ Then answer plainly:
 - Is it better than the original, and why?
 
 Finish with the tags and instructions to keep, change or drop, each with its line number and
-a reason.
+a reason. Number spoken lines from 1 as the renderer does (the numbers `--redo` takes and
+`clips/NNNN` carry), not lines of the file, so a finding maps straight to a fix.
 
 ## How the review is run
 
 - Use a separate reviewer: spawn a subagent where the agent platform has one, so the review is
   not anchored on the reasoning that wrote the script. Give it only the original script, the
-  directed script and this file; not your notes on why you chose each tag. Without subagents,
+  directed script and this file (and the files it names); not your notes on why you chose each tag. Without subagents,
   review in a fresh pass, reading the two scripts side by side line by line.
 - Apply the drops and changes you agree with, and say which you did not take and why.
 - Show the user the directed script together with the review, so they approve both.

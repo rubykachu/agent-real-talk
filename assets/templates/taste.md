@@ -13,5 +13,5 @@ reads this file at the brief and proposes the matching entry as the starting poi
 - Instructions that worked:
   - `{<instruction>}` on <kind of line>
 - Pace and timing: <e.g. quick replies often, overlaps rare, long pauses before the last line>
-- Music: <track or kind, bed level, or none>
+- Music: <the kind that suits this channel, bed level, or none; the track is chosen per piece>
 - Turned down: <voices or deliveries the user rejected, and why>

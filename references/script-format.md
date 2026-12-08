@@ -94,7 +94,8 @@ prefix without punctuation, and prefixes on more than half the lines.
 - `build/clips/0007_main.wav`, `0007_opener.wav`, `0007_laugh.wav`: 48 kHz float clips, level-matched
   (Qwen lines have only `_main`).
 - `build/manifest.json`: cache key per clip; a clip is re-made only when its text, voice, language
-  or instruction changed, or its line number is in `--redo`.
+  or instruction changed, or its line number is in `--redo`. Line numbers count spoken lines
+  from 1; `language:`, `style`, comment, section and pause lines are not counted.
 - `build/timing.json`: `lines[]` with `n, spk, start, main_start, end, mode, opener, emotion, laugh,
   text` (as spoken, prefix removed), `display` (line without tags, prefix kept), `lang`,
   `instruct` (as sent to the model) and `parts[]`; `sections[]`; `duration`; `render_stats`.

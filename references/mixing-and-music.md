@@ -37,8 +37,14 @@ Only use:
 Record title, author, page URL, licence and download date in the project's music notes
 (`assets/templates/music-notes.md`). Check that the track has no vocals (or that vocals are
 wanted). If a site blocks automated downloads, give the user 2-3 candidate links with their
-licence and let them download manually. Calm instrumental (lo-fi, soft piano, ambient) suits talk;
-avoid strong melodies that compete with speech.
+licence and let them download manually.
+
+Choose the music for this piece, not a default: read its mood and how it changes, its setting,
+pace, audience and culture, and propose two or three candidates that fit, each with a line on why
+(a tense story wants something different from a warm late-night talk or a children's tale). Do
+not reuse one track for every piece; a channel's saved taste gives the kind of music, and the
+track is still picked for the content. Whatever fits, keep it instrumental (or vocals only when
+wanted) and avoid strong melodies that compete with speech.
 
 ## QA before delivery
 

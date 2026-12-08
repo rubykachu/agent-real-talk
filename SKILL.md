@@ -35,7 +35,8 @@ render wastes the whole render.
    delivery and accessory words, see step 3); language (decides the engine); background music:
    propose what fits the use (a soft bed for a podcast or a story, usually none for voice-over
    that a video or slides will carry, or for a lesson where words must stay clear) and let the
-   user decide, along with the track (theirs, or a free source, `references/mixing-and-music.md`).
+   user decide, along with the track (theirs, or a free source chosen for this piece's content,
+   `references/mixing-and-music.md`).
    If `~/.config/agent-real-talk/taste.md` exists, read it and ask whether the piece is for one
    of the channels saved there.
 2. **Voices.** For a channel saved in the taste file, propose its voices, `style` lines and
@@ -94,7 +95,8 @@ render wastes the whole render.
     tone). If yes, add or update that channel's entry in `~/.config/agent-real-talk/taste.md`
     (layout in `assets/templates/taste.md`; create the folder if needed): voices per language,
     `style` lines, two or three instructions that worked (breaths especially), pace and timing
-    habits, music and its level, and what the user turned down. Show the entry before writing;
+    habits, the kind of music and its level (not one track to reuse for every piece), and what
+    the user turned down. Show the entry before writing;
     one file for all channels, edited in place, never overwritten.
 
 ## Render time
