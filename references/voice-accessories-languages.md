@@ -31,6 +31,15 @@ instruction (`{...}`, see `script-format.md`). For those scripts:
 - **Match them.** A sad prefix with a cheerful instruction, or an instruction asking for a
   sigh the text then also spells out, sounds confused. Sounds that are not words (sighs,
   laughs, a sharp breath) belong only in the instruction.
+- **Cue tags from other tools** (`[gasp]`, `[sigh]`, `[whisper]`, `[laughs]`… as other TTS
+  services use them) are not read by Qwen. Treat each cue as a point where the delivery
+  changes: start a new line there, keep the words as they are, and turn the cue into that
+  line's instruction. Show the user how the cues were mapped.
+- **Breath and other non-word sounds** come out only when the instruction says what happens and
+  where: `{a quick inhale through the mouth before speaking}`, `{a long shaky exhale on "あぁ"}`,
+  not just `{breathless}`. A `style` line that puts the voice close to the microphone helps.
+  They are still hit or miss and often faint; if one matters, render a few voices and let the
+  user pick by ear.
 - The VieNeu emotion tags (`[buồn]`, `[do dự]`…), `[cười]` and the prefix splitting do nothing
   for these languages; the renderer warns when it sees them.
 
