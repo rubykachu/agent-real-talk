@@ -28,30 +28,21 @@ without showing you.
 
 ## Listen
 
-Click ▶ to play in the browser, or open the [samples page](https://rubykachu.github.io/agent-real-talk/samples/) to play everything in place.
+Click ▶ to play in the browser.
 
 ### What the skill adds
 
-Two hosts, one short exchange, in every supported language. *Plain input* is the script as
-people usually write it, plain sentences with no feeling, read as it is. *Directed* is the same
-exchange after agent-real-talk prepared it: a few emotion words where a person would say them,
-emotion tags (Vietnamese) or a delivery instruction per line (other languages), turn timing with
-quick replies and an overlap, a music bed that steps back under speech, and loudness set for
-listening. Same engine, same voices.
+Two hosts, one short exchange. *Plain input* is the script as people usually write it, plain
+sentences with no feeling, read as it is. *Directed* is the same exchange after agent-real-talk
+prepared it: a few emotion words where a person would say them, emotion tags (Vietnamese) or a
+delivery instruction per line (other languages), turn timing with quick replies and an overlap,
+a music bed that steps back under speech, and loudness set for listening. Same engine, same voices.
 
 | Language | Voices | Plain input | Directed | Scripts |
 | :--- | :--- | :---: | :---: | :--- |
 | English | `ryan` (HOST), `vivian` (GUEST) | [▶ 23 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.en.before.mp3) | [▶ 36 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.en.after.mp3) | [plain](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.en.input.md) · [directed](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.en.md) |
 | Japanese | `ono_anna` (HOST), `ryan` (GUEST) | [▶ 26 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.ja.before.mp3) | [▶ 37 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.ja.after.mp3) | [plain](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.ja.input.md) · [directed](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.ja.md) |
 | Vietnamese | `male-warm` (NAM), `female` (NỮ) | [▶ 17 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.vi.before.mp3) | [▶ 27 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.vi.after.mp3) | [plain](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.vi.input.md) · [directed](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.vi.md) |
-| German | `ryan` (HOST), `vivian` (GUEST) | [▶ 28 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.de.before.mp3) | [▶ 40 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.de.after.mp3) | [plain](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.de.input.md) · [directed](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.de.md) |
-| Korean | `sohee` (HOST), `ryan` (GUEST) | [▶ 23 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.ko.before.mp3) | [▶ 37 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.ko.after.mp3) | [plain](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.ko.input.md) · [directed](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.ko.md) |
-| Chinese | `vivian` (HOST), `dylan` (GUEST) | [▶ 17 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.zh.before.mp3) | [▶ 30 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.zh.after.mp3) | [plain](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.zh.input.md) · [directed](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.zh.md) |
-| French | `ryan` (HOST), `vivian` (GUEST) | [▶ 32 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.fr.before.mp3) | [▶ 38 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.fr.after.mp3) | [plain](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.fr.input.md) · [directed](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.fr.md) |
-| Spanish | `ryan` (HOST), `vivian` (GUEST) | [▶ 33 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.es.before.mp3) | [▶ 47 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.es.after.mp3) | [plain](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.es.input.md) · [directed](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.es.md) |
-| Portuguese | `ryan` (HOST), `vivian` (GUEST) | [▶ 22 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.pt.before.mp3) | [▶ 38 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.pt.after.mp3) | [plain](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.pt.input.md) · [directed](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.pt.md) |
-| Italian | `ryan` (HOST), `vivian` (GUEST) | [▶ 22 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.it.before.mp3) | [▶ 37 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.it.after.mp3) | [plain](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.it.input.md) · [directed](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.it.md) |
-| Russian | `ryan` (HOST), `vivian` (GUEST) | [▶ 24 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.ru.before.mp3) | [▶ 37 s](https://rubykachu.github.io/agent-real-talk/samples/showcase/podcast.ru.after.mp3) | [plain](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.ru.input.md) · [directed](https://github.com/rubykachu/agent-real-talk/blob/main/samples/showcase/podcast.ru.md) |
 
 ### Formats
 
@@ -63,82 +54,11 @@ listening. Same engine, same voices.
 Background music in these samples: "Lofi Background" by BLESKSOUND
 ([Pixabay](https://pixabay.com/music/lofi-lofi-background-643152/), Pixabay Content License).
 
-### Every voice
+### More
 
-Each voice reads the same passage (21-32 s): nine lines, each with a different emotion, so you can
-judge both the emotions and how steady the voice stays. The Qwen speakers read
-it in English with a delivery instruction per line ([script.en.md](https://github.com/rubykachu/agent-real-talk/blob/main/samples/script.en.md)); the
-Vietnamese voices read it in Vietnamese ([script.vi.md](https://github.com/rubykachu/agent-real-talk/blob/main/samples/script.vi.md)).
-
-<details><summary>Lines read</summary>
-
-1. *Surprise*: Oh, the weather's this nice today?
-2. *Agree*: Yeah, it really is a lovely day, isn't it.
-3. *Polite*: Yes, I think it's a beautiful day too.
-4. *Hesitant*: Um... maybe we could go for a walk?
-5. *Topic shift*: By the way, are you free this afternoon?
-6. *Sad*: What a shame, I have to work late again.
-7. *Annoyed*: Ugh, another last-minute meeting, seriously.
-8. *Alarm*: Oh no! I forgot my keys!
-9. *Calling*: Hey, wait for me!
-
-1. *Surprise*: Ơ, hôm nay trời đẹp thế cơ à?
-2. *Agree*: Ừ, đúng là một ngày đẹp trời nhỉ.
-3. *Polite*: Dạ, cháu cũng thấy hôm nay trời đẹp lắm ạ.
-4. *Hesitant*: Ừm... hay là mình ra ngoài đi dạo nhỉ?
-5. *Topic shift*: Mà này, chiều nay bạn có rảnh không?
-6. *Sad*: Tiếc quá, chiều nay mình lại phải làm thêm rồi.
-7. *Annoyed*: Hừ, lại họp đột xuất nữa cơ đấy.
-8. *Alarm*: Chết rồi! Mình quên mang chìa khóa mất thôi.
-9. *Calling*: Này, đợi mình với nhé!
-
-</details>
-
-#### English, Japanese, German and 7 more languages (Qwen3-TTS CustomVoice)
-
-| Voice | Description | Sample |
-| :--- | :--- | :---: |
-| `ryan` | male · English · dynamic | [▶ 32 s](https://rubykachu.github.io/agent-real-talk/samples/en/ryan.mp3) |
-| `aiden` | male · American English · sunny | [▶ 25 s](https://rubykachu.github.io/agent-real-talk/samples/en/aiden.mp3) |
-| `ono_anna` | female · Japanese · playful, light | [▶ 27 s](https://rubykachu.github.io/agent-real-talk/samples/en/ono-anna.mp3) |
-| `vivian` | female · Chinese · bright, young | [▶ 31 s](https://rubykachu.github.io/agent-real-talk/samples/en/vivian.mp3) |
-| `sohee` | female · Korean · warm | [▶ 32 s](https://rubykachu.github.io/agent-real-talk/samples/en/sohee.mp3) |
-| `serena` | female · Chinese · warm, gentle | [▶ 29 s](https://rubykachu.github.io/agent-real-talk/samples/en/serena.mp3) |
-| `uncle_fu` | male · Chinese · low, mellow | [▶ 31 s](https://rubykachu.github.io/agent-real-talk/samples/en/uncle-fu.mp3) |
-| `dylan` | male · Beijing Chinese · youthful | [▶ 29 s](https://rubykachu.github.io/agent-real-talk/samples/en/dylan.mp3) |
-| `eric` | male · Sichuan Chinese · lively, husky | [▶ 32 s](https://rubykachu.github.io/agent-real-talk/samples/en/eric.mp3) |
-
-#### Vietnamese (VieNeu-TTS)
-
-| Voice | Description | Sample |
-| :--- | :--- | :---: |
-| `male-warm` | bundled clone · male · warm, deep | [▶ 21 s](https://rubykachu.github.io/agent-real-talk/samples/vi/male-warm.mp3) |
-| `female` | bundled clone · female · clear, lively | [▶ 22 s](https://rubykachu.github.io/agent-real-talk/samples/vi/female.mp3) |
-| `preset:Adam bựa` | preset · male · Northern · natural | [▶ 24 s](https://rubykachu.github.io/agent-real-talk/samples/vi/adam-bua.mp3) |
-| `preset:Trúc Ly` | preset · female · Northern · natural | [▶ 22 s](https://rubykachu.github.io/agent-real-talk/samples/vi/truc-ly.mp3) |
-| `preset:Thiện Minh` | preset · male · Northern · storytelling | [▶ 22 s](https://rubykachu.github.io/agent-real-talk/samples/vi/thien-minh.mp3) |
-| `preset:Mai Anh` | preset · female · Northern · news | [▶ 24 s](https://rubykachu.github.io/agent-real-talk/samples/vi/mai-anh.mp3) |
-| `preset:Hải Đăng` | preset · male · Northern · natural | [▶ 22 s](https://rubykachu.github.io/agent-real-talk/samples/vi/hai-dang.mp3) |
-| `preset:Thùy Dung` | preset · female · Southern · news | [▶ 21 s](https://rubykachu.github.io/agent-real-talk/samples/vi/thuy-dung.mp3) |
-| `preset:Thiền Tâm Đức` | preset · male · Northern · storytelling | [▶ 26 s](https://rubykachu.github.io/agent-real-talk/samples/vi/thien-tam-duc.mp3) |
-| `preset:Ngọc Huyền` | preset · female · Northern · natural | [▶ 21 s](https://rubykachu.github.io/agent-real-talk/samples/vi/ngoc-huyen.mp3) |
-| `preset:Quang Sơn` | preset · male · Central · natural | [▶ 23 s](https://rubykachu.github.io/agent-real-talk/samples/vi/quang-son.mp3) |
-| `preset:Ngọc Trân` | preset · female · Central · natural | [▶ 25 s](https://rubykachu.github.io/agent-real-talk/samples/vi/ngoc-tran.mp3) |
-| `preset:Minh Đức` | preset · male · Northern · news | [▶ 25 s](https://rubykachu.github.io/agent-real-talk/samples/vi/minh-duc.mp3) |
-| `preset:Phạm Tuyên` | preset · male · Northern · natural | [▶ 23 s](https://rubykachu.github.io/agent-real-talk/samples/vi/pham-tuyen.mp3) |
-| `preset:Thái Sơn` | preset · male · Southern · storytelling | [▶ 24 s](https://rubykachu.github.io/agent-real-talk/samples/vi/thai-son.mp3) |
-| `preset:Xuân Vĩnh` | preset · male · Northern · natural | [▶ 22 s](https://rubykachu.github.io/agent-real-talk/samples/vi/xuan-vinh.mp3) |
-| `preset:Thanh Bình` | preset · male · Northern · storytelling | [▶ 24 s](https://rubykachu.github.io/agent-real-talk/samples/vi/thanh-binh.mp3) |
-| `preset:Ngọc Linh` | preset · female · Northern · storytelling | [▶ 24 s](https://rubykachu.github.io/agent-real-talk/samples/vi/ngoc-linh.mp3) |
-| `preset:Đoan Trang` | preset · female · Northern · natural | [▶ 22 s](https://rubykachu.github.io/agent-real-talk/samples/vi/doan-trang.mp3) |
-| `preset:Thục Đoan` | preset · female · Southern · storytelling | [▶ 23 s](https://rubykachu.github.io/agent-real-talk/samples/vi/thuc-doan.mp3) |
-| `preset:Minh Triết` | preset · male · Southern · news | [▶ 22 s](https://rubykachu.github.io/agent-real-talk/samples/vi/minh-triet.mp3) |
-| `preset:Mỹ Duyên` | preset · female · Southern · story reading | [▶ 29 s](https://rubykachu.github.io/agent-real-talk/samples/vi/my-duyen.mp3) |
-| `preset:Quỳnh Anh` | preset · female · Northern · story reading | [▶ 24 s](https://rubykachu.github.io/agent-real-talk/samples/vi/quynh-anh.mp3) |
-| `preset:Đức Trí` | preset · male · Southern · story reading | [▶ 28 s](https://rubykachu.github.io/agent-real-talk/samples/vi/duc-tri.mp3) |
-| `preset:Kim Thanh` | preset · female · Southern · story reading | [▶ 29 s](https://rubykachu.github.io/agent-real-talk/samples/vi/kim-thanh.mp3) |
-| `preset:Adam` | preset · male · Southern · natural | [▶ 23 s](https://rubykachu.github.io/agent-real-talk/samples/vi/adam.mp3) |
-| `preset:Quốc Tuấn` | preset · male · Northern · natural | [▶ 22 s](https://rubykachu.github.io/agent-real-talk/samples/vi/quoc-tuan.mp3) |
+**[Open the samples page](https://rubykachu.github.io/agent-real-talk/samples/)** for the same exchange in German, Korean, Chinese, French, Spanish, Portuguese, Italian
+and Russian, and for every voice (9 Qwen speakers, 27 Vietnamese voices) reading
+a nine-emotion passage.
 
 ## Install
 
