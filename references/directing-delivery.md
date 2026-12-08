@@ -30,9 +30,40 @@ unhurried instructions lands around 90-120 words per minute, brisk ones faster; 
 Chinese run roughly 250-300 characters per minute. Take the real rate from the 30-second sample.
 If the script will not fit the length the user wants, say so; shortening it is the user's call.
 
+## Reading the piece first
+
+Before directing any line, read the whole script and name what kind of piece it is, because that
+sets the pace and the feeling every line starts from:
+
+- **What it does for the listener:** explain, argue, comfort, entertain, tell a story, sell,
+  teach, help them sleep.
+- **Topic and register:** commentary on society or psychology, news, how-to, a personal story,
+  fiction, a meditation.
+- **Format and where it is heard:** a short social clip, a podcast, a video voice-over, a lesson,
+  a bedtime story.
+
+From that, set a baseline for the piece and write it as a comment at the top of the script
+(`# piece: social psychology commentary, explains and keeps the listener thinking; pace:
+conversational, keeps moving; feeling: engaged, curious, occasionally pointed`):
+
+- **Pace:** how fast speech moves and how often it stops. A piece that explains or argues keeps
+  moving like someone thinking out loud with a friend, and pauses before a point that should
+  land, not after every sentence. Slow, long pauses and a soft voice belong to pieces that are
+  meant to calm, to grief, or to a story's quiet moments.
+- **Energy and range:** how much the feeling may swing. Commentary and explainers stay engaged
+  and vary within a middle band; drama and storytelling may go from a whisper to a shout.
+
+Each line's feeling then rides on this baseline: a reflective line in a brisk piece eases off a
+little, it does not drop to a crawl. For Qwen, put the baseline pace and energy in every
+speaker's `style` line, and use words that slow the voice (`slow`, `unhurried`, `soft`,
+`breathy`, `trailing off`, `long pause`) only on the moments that call for them; a run of them
+drags the whole piece. After the 30-second sample, compare its real rate (spoken words or
+characters against its length in `timing.json`) with the baseline and the rates under *Length*;
+if it drags or rushes, fix the `style` and the instructions before the full render.
+
 ## Reading the feeling of a line
 
-Read each line in context: what the speaker feels, why, how it changes inside the line, and how
+Read each line in context, on top of the piece's baseline: what the speaker feels, why, how it changes inside the line, and how
 it answers the previous turn. Delivery follows from that, not from keywords.
 
 - **Vietnamese (VieNeu).** The model takes delivery from the words alone. A prefix at the start of

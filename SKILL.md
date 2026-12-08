@@ -29,8 +29,11 @@ the README's Install section, rather than running `setup.sh` yourself (it downlo
 Do not run ahead: each gate costs the user a listen, and a wrong voice or tone found after a full
 render wastes the whole render.
 
-1. **Brief.** Take the script and ask, in one message, only what is missing: purpose and
-   audience; format (solo narration, two-host dialogue, storytelling, presentation voice-over);
+1. **Brief.** Read the script first and propose what kind of piece it is (what it does for the
+   listener, its topic and register) and the pace and feeling that suit it, with a short reason
+   (`references/directing-delivery.md`, *Reading the piece first*); the user confirms or
+   corrects this, since every line is directed from it. Then ask, in the same message, only what
+   is missing: purpose and audience; format (solo narration, two-host dialogue, storytelling, presentation voice-over);
    target length; tone; relationship between speakers and listener (decides polite vs casual
    delivery and accessory words, see step 3); language (decides the engine); background music:
    propose what fits the use (a soft bed for a podcast or a story, usually none for voice-over
@@ -64,7 +67,9 @@ render wastes the whole render.
    scripts/run.sh render episode-en.md --voices "HOST=ryan,COHOST=vivian" --out build --max-seconds 30
    scripts/run.sh mix build --out out/sample-30s --music music/track.mp3
    ```
-   Send `out/sample-30s.m4a` and wait for approval of voice, pace, music level. With Qwen,
+   Check its pace against the one agreed in the brief (rate from `build/timing.json`), fix
+   the direction if it drags or rushes, then send `out/sample-30s.m4a` and wait for approval
+   of voice, pace, music level. With Qwen,
    breaths and other small sounds differ from voice to voice, so with the sample offer to
    render the same excerpt with two or three other fitting voices (native speakers of the
    language first, then the character's gender and age) and let the user choose by ear. Render
