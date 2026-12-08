@@ -58,5 +58,5 @@ avoid strong melodies that compete with speech.
    the section changes, every overlap (`[chồng]`) and every line flagged above.
 4. **Timing JSON**: the last line's `end` plus the outro equals the file duration; a video skill
    reads `lines[].start/end`, `display` and `spk` from it.
-5. Re-render a bad line by editing it (or `render.py --redo N`) and re-run `mix.py`; nothing else
-   is re-synthesised.
+5. Re-render a bad line by editing it (or `--redo N`, with `--takes K` to choose among takes) and
+   re-run `mix.py`; nothing else is re-synthesised.

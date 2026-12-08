@@ -20,7 +20,9 @@ routes it. Both engines write the same build layout, so mixing, QA and the timin
 same. Vietnamese is not supported by Qwen, and one script uses one engine.
 
 Scripts live in `scripts/` and run through `scripts/run.sh <name>`, which picks the right Python
-env. Paths below are relative to this skill's folder.
+env. Paths below are relative to this skill's folder. Installing the engines is the user's
+step: if `run.sh` reports a missing env, tell the user which part is missing and point them to
+the README's Install section, rather than running `setup.sh` yourself (it downloads gigabytes).
 
 ## Workflow (confirm at each gate)
 
@@ -64,8 +66,8 @@ render wastes the whole render.
    render the same excerpt with two or three other fitting voices (native speakers of the
    language first, then the character's gender and age) and let the user choose by ear. Render
    each into its own `--out` folder, asking about parallel runs as below.
-5. **Full render.** Same command without `--max-seconds`; clips already rendered are reused.
-   Clips already made are kept, so a fix touches only its own lines (step 8).
+5. **Full render.** Same command without `--max-seconds`; clips already rendered are reused,
+   so a later fix touches only its own lines (step 8).
 6. **Mix.** `scripts/run.sh mix build --out out/<name> --music <file> [--music-start S] [--stems]`.
    Targets and music sourcing: `references/mixing-and-music.md`.
 7. **QA.** `scripts/run.sh asr_check out/<name>.wav --script script.md --labels NAM,NỮ --model medium`
@@ -81,8 +83,8 @@ render wastes the whole render.
    # that opens with an accessory word also has 0003_opener.takeN.wav: take N picks both)
    scripts/run.sh render script.md --voices ANNA=ono_anna --out build --pick 3=2
    ```
-   `--redo 4,9` alone forces a new take of a garbled line. Then mix again (step 6); repeat
-   until the user is happy.
+   `--redo 4,9` alone forces a new take of a garbled line. Then mix again (step 6) and, when
+   words or spellings changed, re-run the QA check (step 7); repeat until the user is happy.
 9. **Deliver.** `out/<name>.m4a` and `.wav`, the prepared script, the pronunciation table, music
    licence notes (`assets/templates/music-notes.md`), and `out/<name>.timing.json` if a video will follow.
 10. **Save the taste.** Once the user has approved the finished piece, ask whether they want this

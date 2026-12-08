@@ -50,8 +50,8 @@ it answers the previous turn. Delivery follows from that, not from keywords.
     instruction. Build to the key moment, ease off after it.
   - Instruction and text tell the same story; punctuation and a dictionary interjection
     (`voice-accessories.<lang>.md`) shape prosody too.
-  - Retake rather than over-specify: if one line comes out wrong, `--redo N` often fixes it
-    before a longer instruction does.
+  - Retake rather than over-specify: if one line comes out wrong, a few takes
+    (`--redo N --takes 3`, then `--pick N=k`) often fix it before a longer instruction does.
 
   A few shapes that work, as illustrations rather than a menu:
   `{deadpan, dry, one beat of silence before the punchline}` ·
